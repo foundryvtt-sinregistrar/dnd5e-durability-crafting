@@ -1,6 +1,7 @@
 import { DURABILITY_FLAG, MODULE_ID } from "../../core/constants.mjs";
 import { durabilityOperation, migrateDurability } from "../../durability/state.mjs";
 import { recordAttackWear } from "../../durability/wear.mjs";
+import { createUuidQueue } from "./queue.mjs";
 
 const flagPath = `flags.${MODULE_ID}.${DURABILITY_FLAG}`;
 
@@ -28,7 +29,7 @@ export function canWriteDurability(item) {
   }
 }
 
-function assertAuthority(item) {
+export function assertAuthority(item) {
   if (game.user?.role !== CONST.USER_ROLES.GAMEMASTER || !game.settings.get(MODULE_ID, "enabled")) {
     throw new Error("GM and enabled module required");
   }
@@ -37,23 +38,30 @@ function assertAuthority(item) {
   }
   if (!game.socket?.connected) throw new Error("Active Foundry connection required");
   if (game.users.activeGM?.id !== game.user.id) throw new Error("Only the designated GM can write durability");
-  if (item && !item.canUserModify(game.user, "update")) throw new Error("Item update permission required");
+  if (item && (!item.canUserModify(game.user, "update") || item.inCompendium)) {
+    throw new Error("World document update permission required");
+  }
 }
 
 export function createDurabilityPersistence() {
-  const pending = new Map();
+  const enqueue = createUuidQueue();
 
-  async function write(item, compute) {
+  async function withItem(item, run) {
     assertAuthority();
     if (item?.documentName !== "Item" || typeof item.uuid !== "string" || item.inCompendium) {
       throw new TypeError("Expected a persisted world Item");
     }
     const uuid = item.uuid;
-    const previous = pending.get(uuid) ?? Promise.resolve();
-    const operation = previous.catch(() => {}).then(async () => {
+    return enqueue(uuid, async () => {
       const current = await fromUuid(uuid);
       if (current?.documentName !== "Item" || current.inCompendium) throw new Error("Item no longer exists");
       assertAuthority(current);
+      return run(current);
+    });
+  }
+
+  async function write(item, compute) {
+    return withItem(item, async current => {
       const state = readDurability(current);
       const next = compute(state, current);
       if (next === null || next === state) return current;
@@ -66,12 +74,6 @@ export function createDurabilityPersistence() {
       if (!foundry.utils.objectsEqual(persisted, next)) throw new Error("Durability write was not confirmed");
       return confirmed;
     });
-    pending.set(uuid, operation);
-    try {
-      return await operation;
-    } finally {
-      if (pending.get(uuid) === operation) pending.delete(uuid);
-    }
   }
 
   function mutate(item, type, argument, { operationId, expectedRevision } = {}) {
@@ -90,6 +92,7 @@ export function createDurabilityPersistence() {
   }
 
   return {
+    withItem,
     read: readDurability,
     async initialize(item, max = 100, options) { return mutate(item, "initialize", max, options); },
     async adjust(item, delta, options) { return mutate(item, "adjust", delta, options); },

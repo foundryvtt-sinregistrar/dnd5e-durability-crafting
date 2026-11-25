@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Versión 0.1.1 experimental. Incluye persistencia de durabilidad, interfaz localizada, desgaste básico automático optativo, cálculo de competencias por ID y catorce pruebas Node. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
+Versión 0.1.1 experimental. Incluye persistencia de durabilidad, interfaz localizada, desgaste básico optativo, competencias por ID, servicios físicos y dieciocho pruebas de Node. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
 
 ## T01 completada · 25 de noviembre de 2026
 
@@ -23,8 +23,8 @@ La ficha de objeto y el inventario muestran la integridad y abren un panel local
 
 Se mapearon las 23 herramientas del catálogo de profesiones a sus claves y UUID de D&D 2024, y Arcanos a `arc`. Las 23 herramientas cambiaron de nombre al activar Babele y la traducción española del SRD, con el mismo resultado de competencias antes y después. [Evidencia](PROFESSIONS.md#validación-de-t04)
 
-## T05 en curso · 25 de noviembre de 2026
+## T05 completada · 25 de noviembre de 2026
 
-La rama `t05-reparacion-mantenimiento` incorpora una vista previa de reparación física con la fórmula y las CD documentadas. Se verificaron dos denominaciones, un coste fraccionario, las metas inválidas y la consulta de flags de esquema 1 en el mundo aislado. Las 16 pruebas de Node pasaron.
+La reparación física y el mantenimiento registran órdenes, trabajo, cancelaciones y resultados según las reglas caseras aprobadas. Pasaron 18 pruebas de Node y la integración en Foundry 14.370 y D&D5e 6.0.6, con cobro único, saldo insuficiente, cancelación, reintento tras recargar y aislamiento de tokens. [Validación de T05](REPAIR.md#validación)
 
-El siguiente paso depende de aprobar las reglas caseras que estaban abiertas en la especificación, incluidas duración, taller, redondeo, fallo, cancelación y mantenimiento. La prueba de cobro y cancelación, el merge de T05 y la siguiente tarea siguen pendientes. [Propuesta](REPAIR.md#reglas-caseras-propuestas-para-aprobación)
+La siguiente tarea es T06, fabricación ordinaria, moneda y órdenes con tiempo laboral.

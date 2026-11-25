@@ -6,6 +6,8 @@ El flag de Item es `flags.dnd5e-durability-crafting.durability`. La versión 2 c
 
 Los documentos individuales tienen cantidad 1. Para una pila histórica, se conserva el dato hasta dividirla con el sistema nativo. Un token vinculado comparte el documento base y un token sintético puede guardar un reemplazo propio. [Contrato y validación de T02](T02-PERSISTENCE.md)
 
+El mismo flag de Item incluye `maintenance` tras un servicio completado. Las órdenes de reparación y mantenimiento se guardan en el flag de Actor `workOrders`, por ID y con el UUID del Actor. Una orden guarda el Item, su revisión inicial, los minutos requeridos y trabajados, el coste y su estado. [Contrato T05](REPAIR.md#órdenes-de-servicio)
+
 ## Modelos previstos
 
 - Item. Integridad mágica `magical: { enabled, value, max }`, fabricación `crafting: { material, quality, profession, recipeUuid, creatorUuid, createdAt }` y mantenimiento `maintenance: { lastMaintenance, lastRepair, repairCount }`.

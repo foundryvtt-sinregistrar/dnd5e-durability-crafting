@@ -9,12 +9,17 @@ export function quotePhysicalRepair({ value, max }, target, priceCopper) {
     throw new RangeError("Repair target must be above current durability and within its maximum");
   }
   const state = condition(value, max);
+  const materialsCopper = repairCost(priceCopper, value, target, max);
+  const quarters = Number((4n * BigInt(target - value) + BigInt(max) - 1n) / BigInt(max));
   return {
     current: value,
     target,
     max,
     condition: state,
     dc: REPAIR_DC[state],
-    materialsCopper: repairCost(priceCopper, value, target, max)
+    materialsCopper,
+    costCopper: Math.ceil(materialsCopper),
+    minutesRequired: quarters * 60,
+    facility: ["damaged", "critical", "broken"].includes(state) ? "specialized" : "portable"
   };
 }
