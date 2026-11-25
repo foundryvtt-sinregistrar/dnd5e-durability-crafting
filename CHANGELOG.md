@@ -5,3 +5,4 @@
 - Documentación y pruebas actualizadas.
 - Auditoría T01 del 25 de noviembre de 2026. API experimental y eventos nativos comprobados en un mundo aislado de Foundry 14.370 y D&D5e 6.0.6. Reglas oficiales 2024, licencias y discrepancias documentadas. [Informe T01](docs/T01-COMPATIBILITY.md)
 - T02 incorpora migración con respaldo al esquema 2, autoridad del GM designado, cola por Item y reintentos por revisión. Verifica división de pilas, persistencia tras recarga y transferencias de equipo. [Informe T02](docs/T02-PERSISTENCE.md)
+- T03 añade un panel de durabilidad localizado, indicadores de inventario y desgaste básico optativo de armas por crítico o pifia. [Informe T03](docs/T03-DURABILITY.md)

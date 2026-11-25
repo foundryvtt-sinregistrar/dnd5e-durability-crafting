@@ -1,7 +1,30 @@
 {
   "DCF": {
     "Settings": {
-      "Enabled": "Enable experimental manual durability API"
+      "Enabled": "Enable durability",
+      "AutomaticWear": "Automatic weapon wear (house rule)",
+      "AutomaticWearHint": "Apply wear to tracked weapons after a critical attack roll or a fumble."
+    },
+    "Panel": {
+      "Open": "Durability (house rule)",
+      "Title": "{name} · Durability",
+      "Untracked": "This item has no durability record.",
+      "Stack": "Split the stack to adjust durability for a single item.",
+      "Adjustment": "Durability adjustment",
+      "Maximum": "Maximum durability",
+      "Apply": "Apply adjustment",
+      "Initialize": "Track durability",
+      "UpdateFailed": "The durability update failed.",
+      "Summary": "{value}/{max} · {condition}",
+      "AccessibleSummary": "{name} · Durability {summary}"
+    },
+    "Condition": {
+      "perfect": "Perfect",
+      "good": "Good",
+      "worn": "Worn",
+      "damaged": "Damaged",
+      "critical": "Critical",
+      "broken": "Broken"
     }
   }
 }

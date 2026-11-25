@@ -1,0 +1,30 @@
+<section class="dcf-content">
+  {{#if physical}}
+  <div class="dcf-status">
+    <strong>{{conditionLabel}}</strong>
+    <span>{{physical.value}} / {{physical.max}}</span>
+    <progress value="{{physical.value}}" max="{{physical.max}}" aria-label="{{localize 'DCF.Panel.Open'}}"></progress>
+  </div>
+  {{else}}
+  <p>{{localize "DCF.Panel.Untracked"}}</p>
+  {{/if}}
+  {{#if grouped}}
+  <p>{{localize "DCF.Panel.Stack"}}</p>
+  {{/if}}
+  {{#if editable}}
+  <div class="form-group">
+    {{#if physical}}
+    <input name="mode" type="hidden" value="adjust">
+    <label for="{{fieldId}}">{{localize "DCF.Panel.Adjustment"}}</label>
+    <input id="{{fieldId}}" name="amount" type="number" step="1" value="-1" required>
+    {{else}}
+    <input name="mode" type="hidden" value="initialize">
+    <label for="{{fieldId}}">{{localize "DCF.Panel.Maximum"}}</label>
+    <input id="{{fieldId}}" name="amount" type="number" step="1" min="1" value="100" required>
+    {{/if}}
+  </div>
+  <button type="submit">
+    {{#if physical}}{{localize "DCF.Panel.Apply"}}{{else}}{{localize "DCF.Panel.Initialize"}}{{/if}}
+  </button>
+  {{/if}}
+</section>

@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Versión 0.1.1 experimental. Incluye manifiesto, arranque, ajustes, API manual de flags, cálculos puros, idiomas y diez pruebas Node. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
+Versión 0.1.1 experimental. Incluye persistencia de durabilidad, interfaz localizada, desgaste básico automático optativo, cálculos puros y doce pruebas Node. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
 
 ## T01 completada · 25 de noviembre de 2026
 
@@ -15,4 +15,8 @@ Versión 0.1.1 experimental. Incluye manifiesto, arranque, ajustes, API manual d
 - Pasaron las 10 pruebas de Node y la integración en el mundo desechable `dcf-t02` con Foundry 14.370 y D&D5e 6.0.6. Se comprobó el relevo entre dos GM, el aislamiento del token sintético, la división de una pila histórica y la persistencia tras recarga y transferencia. [Informe T02](T02-PERSISTENCE.md)
 - El flag se conserva al copiar botín reconstruido de un PNJ. D&D5e 6.0.6 puede dejar el original al intentar mover ese botín. El informe recoge el flujo comprobado de copia y verificación.
 
-La siguiente tarea del backlog es T03, dedicada a interfaz y automatización optativa.
+## T03 completada · 25 de noviembre de 2026
+
+La ficha de objeto y el inventario muestran la integridad y abren un panel localizado. El ajuste automático de armas usa el mensaje de ataque para aplicar una sola pérdida por crítico o pifia. Pasaron 12 pruebas de Node y la integración con GM, jugador y token sintético en Foundry 14.370 y D&D5e 6.0.6. [Informe T03](T03-DURABILITY.md)
+
+La siguiente tarea es T04, mapeo de competencias por ID y verificación con Babele.
