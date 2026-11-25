@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Versión 0.1.1 experimental. Incluye persistencia de durabilidad, interfaz localizada, desgaste básico automático optativo, cálculos puros y doce pruebas Node. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
+Versión 0.1.1 experimental. Incluye persistencia de durabilidad, interfaz localizada, desgaste básico automático optativo, cálculo de competencias por ID y catorce pruebas Node. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
 
 ## T01 completada · 25 de noviembre de 2026
 
@@ -19,4 +19,8 @@ Versión 0.1.1 experimental. Incluye persistencia de durabilidad, interfaz local
 
 La ficha de objeto y el inventario muestran la integridad y abren un panel localizado. El ajuste automático de armas usa el mensaje de ataque para aplicar una sola pérdida por crítico o pifia. Pasaron 12 pruebas de Node y la integración con GM, jugador y token sintético en Foundry 14.370 y D&D5e 6.0.6. [Informe T03](T03-DURABILITY.md)
 
-La siguiente tarea es T04, mapeo de competencias por ID y verificación con Babele.
+## T04 completada · 25 de noviembre de 2026
+
+Se mapearon las 23 herramientas del catálogo de profesiones a sus claves y UUID de D&D 2024, y Arcanos a `arc`. Las 23 herramientas cambiaron de nombre al activar Babele y la traducción española del SRD, con el mismo resultado de competencias antes y después. [Evidencia](PROFESSIONS.md#validación-de-t04)
+
+La siguiente tarea es T05, mantenimiento y reparación física.
