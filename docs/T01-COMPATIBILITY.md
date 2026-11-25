@@ -83,4 +83,4 @@ Las rutas de Foundry son entradas del ZIP. Las rutas de D&D5e son nombres y núm
 
 ## Cierre de T01
 
-Se completó la prueba de integración de la base 0.1.1 y la consulta de las [reglas y licencias de D&D 2024](DND5E-RULES-REFERENCE.md). El [plan de pruebas](TEST-PLAN.md) conserva los casos de las tareas posteriores. La [auditoría de reglas de fabricación](CRAFTING.md) deja una discrepancia del cálculo colaborativo para T06. La licencia MIT del módulo sigue pendiente de aprobación de su titular.
+Se completó la prueba de integración de la base 0.1.1 y la consulta de las [reglas y licencias de D&D 2024](DND5E-RULES-REFERENCE.md). El [plan de pruebas](TEST-PLAN.md) conserva los casos de las tareas posteriores. La [auditoría de reglas de fabricación](CRAFTING.md) registró la discrepancia del cálculo colaborativo corregida en T06. La [licencia del módulo](../LICENSE) se confirmó en T09.

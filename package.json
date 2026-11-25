@@ -1,6 +1,7 @@
 {
   "name": "dnd5e-durability-crafting",
   "version": "0.1.1",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {

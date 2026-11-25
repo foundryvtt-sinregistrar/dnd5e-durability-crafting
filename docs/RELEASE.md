@@ -21,8 +21,10 @@ Extrae el ZIP en `Data/modules` de una instalación de prueba. Inicia Foundry VT
 - La restauración cobró 2300 pc una vez al restablecer el valor mágico a 63. La integridad física siguió en 87 y el token sintético conservó su valor mágico independiente de 45 tras recargar.
 - Las opciones avanzadas comprobaron recolección, reserva mixta, coste y aforo del taller, encargo a PNJ, calidad visible en inglés y XP deduplicada. Tras recargar se comprobó una reserva de solo inventario y la devolución de siete unidades al cancelarla. [Matriz de integración por tarea](TEST-PLAN.md)
 
-## Cierre de T09
+## Paquete definitivo
 
-El código original tiene una licencia MIT propuesta. Su titular debe confirmar la licencia y el nombre que figurará en `LICENSE`. Las tablas del System Reference Document 5.2.1 incorporan un aviso de atribución independiente. [Atribución del SRD](../NOTICE.md)
+El código original se distribuye bajo MIT a nombre de `foundryvtt-sinregistrar`. Las tablas adaptadas del System Reference Document 5.2.1 incorporan su propio aviso de atribución. [Licencia del módulo](../LICENSE) · [Atribución del SRD](../NOTICE.md)
 
-Tras registrar `LICENSE` en Git, ejecuta `.\dev-tools\pack-module.ps1 -Release`. Comprueba el contenido y el SHA-256 de `dist/dnd5e-durability-crafting-v0.1.1.zip` y repite el arranque en un mundo limpio desde ese ZIP.
+Ejecuta `.\dev-tools\pack-module.ps1 -Release` para generar `dist/dnd5e-durability-crafting-v0.1.1.zip` y su suma SHA-256. Comprueba que el ZIP contiene `LICENSE` y `NOTICE.md`. Para verificar la instalación, sigue los mismos pasos indicados para QA.
+
+El ZIP definitivo se instaló en el mundo limpio `dcf-package-qa` de una instancia aislada. Foundry 14.370 y D&D5e 6.0.6 en modo 2024 cargaron el módulo 0.1.1 y su API con las cuatro opciones desactivadas inicialmente.
