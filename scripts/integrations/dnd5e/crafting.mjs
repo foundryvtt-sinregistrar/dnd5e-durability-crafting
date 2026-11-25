@@ -7,6 +7,7 @@ import { createUuidQueue } from "../foundry/queue.mjs";
 import { assertWorldAuthority } from "../foundry/durability.mjs";
 import { getProfessionCompetencies } from "./competencies.mjs";
 import { copperRate, debitCopper } from "./currency.mjs";
+import { buildMagicRecipe, checkMagicBase, magicTemplate, verifyMagicWorkers } from "./magical-crafting.mjs";
 
 const RECIPES = Object.freeze({ dagger: "smith", longsword: "smith", heavycrossbow: "woodcarver" });
 
@@ -52,7 +53,15 @@ async function ordinaryResult(uuid) {
   return item;
 }
 
-export function createMundaneCrafting(actorQueue) {
+function participantIds(actor, helpers, extraHelpApproved) {
+  if (!Array.isArray(helpers) || helpers.some(uuid => typeof uuid !== "string") || new Set(helpers).size !== helpers.length
+    || helpers.includes(actor?.uuid) || (helpers.length > 1 && extraHelpApproved !== true)) {
+    throw new Error("Invalid or unapproved helpers");
+  }
+  return [actor?.uuid, ...helpers];
+}
+
+export function createCrafting(actorQueue, withItem) {
   const { withActor, save } = createActorOrderStore(assertCraftingAuthority, actorQueue);
   const enqueueShifts = createUuidQueue();
 
@@ -64,15 +73,11 @@ export function createMundaneCrafting(actorQueue) {
     if (!recipe || typeof recipe.resultUuid !== "string" || typeof recipe.tool !== "string") {
       throw new TypeError("Expected a recipe or an explicit DM assignment");
     }
-    if (!Array.isArray(helpers) || helpers.some(uuid => typeof uuid !== "string") || new Set(helpers).size !== helpers.length
-      || helpers.includes(actor?.uuid) || (helpers.length > 1 && extraHelpApproved !== true)) {
-      throw new Error("Invalid or unapproved helpers");
-    }
+    const participants = participantIds(actor, helpers, extraHelpApproved);
     return withActor(actor, async current => {
-      const participants = [current.uuid, ...helpers];
       const existing = getCraftingOrder(current, id);
       if (existing) {
-        if (existing.resultUuid !== recipe.resultUuid || existing.tool !== recipe.tool
+        if (existing.magic || existing.resultUuid !== recipe.resultUuid || existing.tool !== recipe.tool
           || !foundry.utils.objectsEqual(existing.participants, participants)) throw new Error("Crafting ID already used");
         return existing;
       }
@@ -96,13 +101,48 @@ export function createMundaneCrafting(actorQueue) {
     });
   }
 
+  async function startMagicCrafting(actor, options = {}) {
+    const { id, helpers = [], extraHelpApproved, materialsAvailable, kind } = options;
+    validateOrderId(id);
+    if (!["magic", "healingPotion", "spellScroll"].includes(kind)) throw new TypeError("Unknown magical recipe");
+    const participants = participantIds(actor, helpers, extraHelpApproved);
+    const request = {
+      kind, resultUuid: options.resultUuid ?? null, tool: options.tool ?? null,
+      baseUuid: options.baseUuid ?? null, baseItemId: options.baseItemId ?? null, baseTool: options.baseTool ?? null,
+      spellIds: options.spellIds ?? [], spellId: options.spellId ?? null,
+      componentsAvailable: options.componentsAvailable === true, componentValueCopper: options.componentValueCopper ?? null
+    };
+    return withActor(actor, async current => {
+      const existing = getCraftingOrder(current, id);
+      if (existing) {
+        if (!existing.magic || !foundry.utils.objectsEqual(existing.magic.request, request)
+          || !foundry.utils.objectsEqual(existing.participants, participants)) throw new Error("Crafting ID already used");
+        return existing;
+      }
+      if (materialsAvailable !== true) throw new Error("The DM must confirm material availability");
+      const { quote, resultUuid, magic } = await buildMagicRecipe(current, request, participants.length);
+      const actors = await Promise.all(participants.map(uuid => fromUuid(uuid)));
+      verifyMagicWorkers(actors, magic);
+      const costCopper = quote.materialsGp * copperRate("gp") + quote.baseCopper + quote.componentCopper;
+      const order = {
+        id, actorUuid: current.uuid, type: "crafting", status: "active", startedAt: game.time.worldTime,
+        resultUuid, resultId: magic.baseItemId ?? foundry.utils.randomID(), tool: magic.tool, participants,
+        requiredSeconds: quote.baseDays * WORKDAY_SECONDS, workedSeconds: 0, shifts: [], reservedCopper: costCopper,
+        magic: { ...magic, request }
+      };
+      return save(current, order, { "system.currency": debitCopper(current, costCopper) });
+    });
+  }
+
   async function workCrafting(actor, id, interval) {
     return enqueueShifts("work", () => withActor(actor, async current => {
       const order = getCraftingOrder(current, id);
       if (!order) throw new Error("Unknown crafting order");
       const next = recordCraftWork(order, interval, game.time.worldTime, getCraftShifts());
       if (next === order) return order;
-      await checkTeam(order.participants, order.tool);
+      if (order.magic?.hasComponents && interval.componentsAvailable !== true) throw new Error("Confirm the spell components");
+      if (order.magic) verifyMagicWorkers(await Promise.all(order.participants.map(uuid => fromUuid(uuid))), order.magic);
+      else await checkTeam(order.participants, order.tool);
       return save(current, next);
     }));
   }
@@ -121,24 +161,46 @@ export function createMundaneCrafting(actorQueue) {
         return save(current, { ...next, refundedCopper: order.reservedCopper }, { "system.currency.cp": copper });
       }
       if (order.workedSeconds < order.requiredSeconds) throw new Error("Crafting work is incomplete");
-      if (current.items.has(order.resultId)) throw new Error("The reserved result ID is already in use");
-      const result = await ordinaryResult(order.resultUuid);
-      const data = game.items.fromCompendium(result, { clearOwnership: true });
-      data._id = order.resultId;
-      data.folder = null;
-      data.system.container = null;
-      if (data.flags) delete data.flags[MODULE_ID];
-      if ("equipped" in data.system) data.system.equipped = false;
-      if ("attuned" in data.system) data.system.attuned = false;
-      const receipt = await save(current, { ...next, spentCopper: order.reservedCopper }, { items: [data] });
+      const base = order.magic && checkMagicBase(current, order.magic);
+      if (!base && current.items.has(order.resultId)) throw new Error("The reserved result ID is already in use");
+      const finish = async () => {
+        const currentBase = order.magic && checkMagicBase(current, order.magic);
+        const data = await craftedData(current, order, currentBase);
+        return save(current, { ...next, spentCopper: order.reservedCopper }, { items: [data] });
+      };
+      const receipt = await (base ? withItem(base, finish, assertCraftingAuthority) : finish());
       if (!current.items.has(order.resultId)) throw new Error("Crafted Item creation was not confirmed");
       return receipt;
     });
   }
 
   return {
-    getMundaneRecipes, getCraftingOrder, startCrafting, workCrafting,
+    getMundaneRecipes, getCraftingOrder, startCrafting, startMagicCrafting, workCrafting,
     finishCrafting: (actor, id) => settleCrafting(actor, id, false),
     cancelCrafting: (actor, id) => settleCrafting(actor, id, true)
   };
+}
+
+async function craftedData(actor, order, base) {
+  let result;
+  if (order.magic?.kind === "spellScroll") {
+    const spell = actor.items.get(order.magic.spellIds[0]);
+    if (spell?.type !== "spell" || spell.uuid !== order.resultUuid) throw new Error("The spell has left the inventory");
+    result = await Item.implementation.createScrollFromSpell(spell, {}, { dialog: false });
+    if (!result) throw new Error("Scroll creation was cancelled");
+  } else result = await (order.magic ? magicTemplate(order.resultUuid) : ordinaryResult(order.resultUuid));
+  const data = game.items.fromCompendium(result, { clearOwnership: true });
+  data._id = order.resultId;
+  data.folder = null;
+  data.system.container = base?.system.container ?? null;
+  if (data.flags) delete data.flags[MODULE_ID];
+  if ("equipped" in data.system) data.system.equipped = false;
+  if ("attuned" in data.system) data.system.attuned = false;
+  if (base) {
+    const replace = foundry.data.operators.ForcedReplacement.create;
+    data.system = replace(data.system);
+    data.effects = replace(data.effects);
+    data.flags = replace({ ...base.toObject().flags, ...data.flags });
+  }
+  return data;
 }

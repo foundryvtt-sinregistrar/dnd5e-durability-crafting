@@ -8,6 +8,8 @@ Los documentos individuales tienen cantidad 1. Para una pila histórica, se cons
 
 El mismo flag de Item incluye `maintenance` tras un servicio completado. Las órdenes de reparación y mantenimiento se guardan en el flag de Actor `workOrders`, por ID y con el UUID del Actor. Una orden guarda el Item, su revisión inicial, los minutos requeridos y trabajados, el coste y su estado. [Contrato T05](REPAIR.md#órdenes-de-servicio)
 
+La integridad mágica usa el flag independiente `magicalIntegrity`, con `magical: {value,max}`, revisión y recibo. Los servicios de tipo `restoration` escriben ese flag y registran ahí la fecha y el contador de restauraciones. [Contrato T07](MAGIC-CRAFTING.md#restauración-casera-aprobada)
+
 ## Modelos previstos
 
 - Item. Integridad mágica `magical: { enabled, value, max }`, fabricación `crafting: { material, quality, profession, recipeUuid, creatorUuid, createdAt }` y mantenimiento `maintenance: { lastMaintenance, lastRepair, repairCount }`.

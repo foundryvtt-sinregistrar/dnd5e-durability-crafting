@@ -10,7 +10,13 @@ export function quotePhysicalRepair({ value, max }, target, priceCopper) {
   }
   const state = condition(value, max);
   const materialsCopper = repairCost(priceCopper, value, target, max);
-  const quarters = Number((4n * BigInt(target - value) + BigInt(max) - 1n) / BigInt(max));
+  const points = BigInt(target - value);
+  const maximum = BigInt(max);
+  const quarters = Number((4n * points + maximum - 1n) / maximum);
+  const denominator = 2n * maximum;
+  const costCopper = Number.isSafeInteger(priceCopper)
+    ? Number((BigInt(priceCopper) * points + denominator - 1n) / denominator)
+    : Math.ceil(materialsCopper);
   return {
     current: value,
     target,
@@ -18,7 +24,7 @@ export function quotePhysicalRepair({ value, max }, target, priceCopper) {
     condition: state,
     dc: REPAIR_DC[state],
     materialsCopper,
-    costCopper: Math.ceil(materialsCopper),
+    costCopper,
     minutesRequired: quarters * 60,
     facility: ["damaged", "critical", "broken"].includes(state) ? "specialized" : "portable"
   };

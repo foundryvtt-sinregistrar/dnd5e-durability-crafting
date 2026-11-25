@@ -14,10 +14,21 @@
       "Adjustment": "Durability adjustment",
       "Maximum": "Maximum durability",
       "Apply": "Apply adjustment",
+      "MagicalIntegrity": "Magical integrity",
+      "MagicalAdjustment": "Magical integrity adjustment",
+      "ApplyMagical": "Adjust magical integrity",
+      "InitializeMagical": "Track magical integrity",
       "Initialize": "Track durability",
       "UpdateFailed": "The durability update failed.",
       "Summary": "{value}/{max} · {condition}",
       "AccessibleSummary": "{name} · Durability {summary}"
+    },
+    "MagicCondition": {
+      "stable": "Stable",
+      "weakened": "Weakened",
+      "unstable": "Unstable",
+      "critical": "Critical",
+      "dormant": "Dormant"
     },
     "Condition": {
       "perfect": "Perfect",

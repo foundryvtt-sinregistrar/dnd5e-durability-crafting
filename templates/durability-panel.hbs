@@ -27,4 +27,22 @@
     {{#if physical}}{{localize "DCF.Panel.Apply"}}{{else}}{{localize "DCF.Panel.Initialize"}}{{/if}}
   </button>
   {{/if}}
+  {{#if magical}}
+  <div class="dcf-status">
+    <strong>{{localize "DCF.Panel.MagicalIntegrity"}} · {{magicalLabel}}</strong>
+    <span>{{magical.value}} / {{magical.max}}</span>
+    <progress value="{{magical.value}}" max="{{magical.max}}" aria-label="{{localize 'DCF.Panel.MagicalIntegrity'}}"></progress>
+  </div>
+  {{/if}}
+  {{#if editableMagic}}
+    {{#if magical}}
+    <div class="form-group">
+      <label for="{{fieldId}}-magic">{{localize "DCF.Panel.MagicalAdjustment"}}</label>
+      <input id="{{fieldId}}-magic" name="magicAmount" type="number" step="1" value="-1" required>
+    </div>
+    <button type="submit" data-dcf-mode="magic-adjust">{{localize "DCF.Panel.ApplyMagical"}}</button>
+    {{else}}
+    <button type="submit" data-dcf-mode="magic-initialize">{{localize "DCF.Panel.InitializeMagical"}}</button>
+    {{/if}}
+  {{/if}}
 </section>

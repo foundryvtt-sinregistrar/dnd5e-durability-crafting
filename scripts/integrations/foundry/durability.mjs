@@ -1,13 +1,13 @@
-import { DURABILITY_FLAG, MODULE_ID } from "../../core/constants.mjs";
+import { DURABILITY_FLAG, MAGICAL_INTEGRITY_FLAG, MODULE_ID } from "../../core/constants.mjs";
 import { durabilityOperation, migrateDurability } from "../../durability/state.mjs";
 import { recordAttackWear } from "../../durability/wear.mjs";
 import { createUuidQueue } from "./queue.mjs";
+import { MAGICAL_MAXIMUM } from "../../enchanting/restoration.mjs";
+import { magicByRarity } from "../../../data/rules/dnd2024/magic-crafting.mjs";
 
-const flagPath = `flags.${MODULE_ID}.${DURABILITY_FLAG}`;
-
-export function readDurability(item) {
+export function readDurability(item, flag = DURABILITY_FLAG) {
   if (item?.documentName !== "Item") throw new TypeError("Expected an Item document");
-  return foundry.utils.deepClone(item.getFlag(MODULE_ID, DURABILITY_FLAG) ?? null);
+  return foundry.utils.deepClone(item.getFlag(MODULE_ID, flag) ?? null);
 }
 
 export function durabilityEnabled() {
@@ -17,6 +17,11 @@ export function durabilityEnabled() {
 
 export function isPhysicalEquipment(item) {
   return Number.isSafeInteger(item?.system?.quantity) && item.system.quantity > 0 && item.type !== "consumable";
+}
+
+export function isMagicallyTrackable(item) {
+  return isPhysicalEquipment(item) && item.system.quantity === 1 && item.system.source?.rules === "2024"
+    && Object.hasOwn(magicByRarity, item.system.rarity) && !item.system.rarities?.has("artifact");
 }
 
 export function canWriteDurability(item) {
@@ -51,8 +56,8 @@ export function assertWorldAuthority(document) {
 export function createDurabilityPersistence() {
   const enqueue = createUuidQueue();
 
-  async function withItem(item, run) {
-    assertAuthority();
+  async function withItem(item, run, authorize = assertAuthority) {
+    authorize();
     if (item?.documentName !== "Item" || typeof item.uuid !== "string" || item.inCompendium) {
       throw new TypeError("Expected a persisted world Item");
     }
@@ -60,28 +65,28 @@ export function createDurabilityPersistence() {
     return enqueue(uuid, async () => {
       const current = await fromUuid(uuid);
       if (current?.documentName !== "Item" || current.inCompendium) throw new Error("Item no longer exists");
-      assertAuthority(current);
+      authorize(current);
       return run(current);
     });
   }
 
-  async function write(item, compute) {
+  async function write(item, compute, flag = DURABILITY_FLAG) {
     return withItem(item, async current => {
-      const state = readDurability(current);
+      const state = readDurability(current, flag);
       const next = compute(state, current);
       if (next === null || next === state) return current;
 
       // Replace the complete flag so that Foundry applies a single snapshot to an ActorDelta.
       const replacement = foundry.data.operators.ForcedReplacement.create(next);
-      const updated = await current.update({ [flagPath]: replacement });
+      const updated = await current.update({ [`flags.${MODULE_ID}.${flag}`]: replacement });
       const confirmed = updated ?? current;
-      const persisted = readDurability(confirmed);
+      const persisted = readDurability(confirmed, flag);
       if (!foundry.utils.objectsEqual(persisted, next)) throw new Error("Durability write was not confirmed");
       return confirmed;
     });
   }
 
-  function mutate(item, type, argument, { operationId, expectedRevision } = {}) {
+  function mutate(item, type, argument, { operationId, expectedRevision } = {}, axis = "physical") {
     if (operationId !== undefined || expectedRevision !== undefined) {
       if (typeof operationId !== "string" || !/^[A-Za-z0-9_.:-]{1,128}$/.test(operationId)
         || !Number.isSafeInteger(expectedRevision) || expectedRevision < 0) {
@@ -90,15 +95,19 @@ export function createDurabilityPersistence() {
     }
     const id = operationId ?? foundry.utils.randomID();
     return write(item, (state, current) => {
+      if (axis === "magical" && !isMagicallyTrackable(current)) throw new Error("Expected reusable non-artifact D&D 2024 magical equipment");
       if (current.system.quantity !== 1) throw new Error("Durability requires an individual physical Item");
       if (current.type === "consumable") throw new Error("Consumable durability is not supported");
-      return durabilityOperation(state, { id, itemUuid: current.uuid, type, argument, expectedRevision });
-    });
+      return durabilityOperation(state, { id, itemUuid: current.uuid, type, argument, expectedRevision }, axis);
+    }, axis === "magical" ? MAGICAL_INTEGRITY_FLAG : DURABILITY_FLAG);
   }
 
   return {
     withItem,
-    read: readDurability,
+    read: item => readDurability(item),
+    readMagicalIntegrity: item => readDurability(item, MAGICAL_INTEGRITY_FLAG),
+    async initializeMagicalIntegrity(item, options) { return mutate(item, "initialize", MAGICAL_MAXIMUM, options, "magical"); },
+    async adjustMagicalIntegrity(item, delta, options) { return mutate(item, "adjust", delta, options, "magical"); },
     async initialize(item, max = 100, options) { return mutate(item, "initialize", max, options); },
     async adjust(item, delta, options) { return mutate(item, "adjust", delta, options); },
     async migrate(item) { return write(item, migrateDurability); },

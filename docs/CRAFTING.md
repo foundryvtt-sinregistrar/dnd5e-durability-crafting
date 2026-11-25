@@ -1,6 +1,6 @@
 # Diseño del módulo para fabricación
 
-La [referencia oficial de D&D 2024](DND5E-RULES-REFERENCE.md) contiene las reglas de fabricación ordinaria y mágica, pociones de curación y pergaminos. T06 implementa la fabricación ordinaria.
+La [referencia oficial de D&D 2024](DND5E-RULES-REFERENCE.md) contiene las reglas de fabricación ordinaria y mágica, pociones de curación y pergaminos. T06 implementa la fabricación ordinaria. El avance de T07 está en [fabricación mágica](MAGIC-CRAFTING.md).
 
 ## Fabricación ordinaria
 
