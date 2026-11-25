@@ -18,3 +18,7 @@ D001: módulo único, motores independientes. D002: flags sin modificar modelos 
 
 - D005. El desgaste automático está desactivado por defecto. Un solo mensaje de ataque puede causar desgaste básico en el arma registrada. Se conservan los 64 últimos identificadores de mensaje por Item dentro de la misma escritura que cambia la durabilidad.
 - D013. La interfaz se integra mediante los hooks de render de D&D5e y un panel ApplicationV2. La visibilidad de los datos sigue los permisos de las fichas y las escrituras conservan la autoridad de T02.
+
+## T04
+
+- D006. Se usan claves nativas y UUID de `dnd5e.equipment24`. Los IDs de profesión son propios del módulo. Tener competencia requiere al menos nivel nativo 1. Babele puede traducir el catálogo sin afectar la relación. [Mapeo y pruebas](PROFESSIONS.md)

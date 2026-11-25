@@ -4,6 +4,7 @@ import { mundane, repairCost } from "./crafting/calculations.mjs";
 import { createDurabilityPersistence } from "./integrations/foundry/durability.mjs";
 import { observeAttackWear, preserveDurabilityAsGear } from "./integrations/dnd5e/durability.mjs";
 import { registerDurabilitySheets } from "./applications/durability-panel.mjs";
+import { getProfessionCompetencies } from "./integrations/dnd5e/competencies.mjs";
 
 Hooks.once("init", () => {
   game.settings.register(MODULE_ID, "enabled", { name: "DCF.Settings.Enabled", scope: "world", config: true, type: Boolean, default: false, restricted: true });
@@ -13,7 +14,7 @@ Hooks.once("init", () => {
   });
   const { wear, ...persistence } = createDurabilityPersistence();
   game.modules.get(MODULE_ID).api = Object.freeze({
-    schemaVersion: SCHEMA_VERSION, normalize, condition, change, mundane, repairCost,
+    schemaVersion: SCHEMA_VERSION, normalize, condition, change, mundane, repairCost, getProfessionCompetencies,
     ...persistence
   });
   Hooks.on("dnd5e.getAsGear", preserveDurabilityAsGear);

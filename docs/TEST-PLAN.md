@@ -15,9 +15,13 @@
 - Doce pruebas de Node. Clasificación de críticos y pifias, selección de una sola pérdida y deduplicación tras otras escrituras.
 - Mundo aislado con Foundry 14.370 y D&D5e 6.0.6. Se comprobaron panel e inventario en inglés y español, edición del GM, lectura por jugador, crítico y pifia nativos con ajuste optativo, duplicado y token sintético. [Evidencia y reproducción](T03-DURABILITY.md)
 
+## Ejecutadas en T04
+
+- Catorce pruebas de Node. Se verificaron niveles fraccionarios, claves nativas y procedencia 2024.
+- Los 23 UUID resolvieron antes y después de activar Babele y la traducción española. Los 23 nombres cambiaron y las competencias permanecieron iguales. [Evidencia](PROFESSIONS.md#validación-de-t04)
+
 ## Pendientes por tarea
 
-- T04. Mapeo completo de herramientas y verificación con Babele.
 - T05. Reparación con inventario insuficiente, balance y cancelación.
 - T06–T08. Trabajo colaborativo, moneda y redondeo, reserva y consumo, trabajo ante retrocesos del tiempo, conjuros y consumibles, casos de desconexión y recuperación.
 - T09. Matriz de integración completa y verificación del paquete de distribución.
