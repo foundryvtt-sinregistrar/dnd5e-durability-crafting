@@ -1,0 +1,5 @@
+# Durabilidad (casera)
+Integridad física: 100 perfecto, 75–99 conservado, 50–74 desgaste, 25–49 daño (-1 opcional), 1–24 crítico (-2 opcional), 0 roto. Porcentajes relativos al máximo. Integridad mágica independiente: estable >=75%, debilitada >=50%, inestable >=25%, crítica >0%, dormida 0. No confundir con cargas. Penalizaciones reversibles; no sobrescribir estadísticas originales.
+Máximos propuestos: armas y escudos 100, armadura ligera 80, media 120, pesada 150, herramientas 60, foco 80, ropa 50, equipo 60. Rareza multiplicadores 1/1.25/1.5/2/3 opcionales; artefactos especiales. Eventos propuestos: ataque 1, pifia de ataque 5, crítico 2, impacto recibido 1, crítico recibido 5, ácido 10, herramienta 1. Definir precedencia para no sumar eventos accidentalmente. No automatizar deterioro por clima o tiempo hasta disponer de motor y reglas configuradas. Objetos apilados requieren separación explícita.
+
+El daño directo a un objeto y las tiradas de ataque se describen en la [referencia oficial de D&D 2024](DND5E-RULES-REFERENCE.md#daño-a-objetos-y-reparar).

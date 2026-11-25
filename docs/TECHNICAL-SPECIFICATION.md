@@ -1,0 +1,7 @@
+# Arquitectura
+Motores aislados: durability, professions, crafting, repair, enchanting, materials, recipes, workshops, work-orders, time. Adaptadores Foundry y dnd5e centralizan APIs versionadas. Aplicaciones para actor, objeto, talleres y DM; configuración mundial e i18n. API pública versionada; no exponer escrituras sin autorización. Autoridad GM, deduplicación de eventos, colas por documento, recuperación ante desconexión y reconciliación de inventario. El arranque con `init` y `ready`, la API manual de flags y los eventos nativos de actividades y hojas se comprobaron en Foundry 14.370 y D&D5e 6.0.6. Las integraciones del módulo se desarrollarán en sus tareas respectivas. Verificar Babele por IDs y los módulos de calendario. No registrar packs inexistentes en el manifiesto. [Informe T01](T01-COMPATIBILITY.md)
+
+## Restricción de reglamento
+Reglamento exclusivo D&D 2024. No implementar soporte para D&D 2014 ni importar automáticamente reglas de manuales antiguos. Usar fuentes oficiales 2024 y correcciones; cualquier ampliación propia se identifica como casera. Las excepciones del DM son explícitas. Priorizar compendios 2024 por identificadores estables; objetos antiguos solo mediante adaptación manual bajo reglas 2024. Centralizar constantes y fórmulas sin duplicación. Cambiar esta decisión requiere autorización del propietario.
+
+Datos futuros en `data/rules/dnd2024/` y `data/homebrew/`; constantes de ejecución actuales en `scripts/core/rules.mjs`. Los perfiles de complejidad no seleccionan edición.

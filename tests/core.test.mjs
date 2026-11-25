@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {normalize,condition,change} from "../scripts/durability/model.mjs";
+import {mundane,repairCost} from "../scripts/crafting/calculations.mjs";
+test("clamp and invalid values",()=>{assert.deepEqual(normalize(120,100),{value:100,max:100});assert.throws(()=>normalize(2,0));});
+test("thresholds",()=>{for(const [v,s] of [[0,"broken"],[1,"critical"],[25,"damaged"],[50,"worn"],[75,"good"],[100,"perfect"]])assert.equal(condition(v,100),s);});
+test("change",()=>assert.deepEqual(change({value:5,max:100},-10),{value:0,max:100}));
+test("repair",()=>{assert.equal(repairCost(100,40,100,100),30);assert.throws(()=>repairCost(100,40,20,100));});
+test("2024 crafting",()=>{assert.deepEqual(mundane(1500),{cost:750,days:150});assert.deepEqual(mundane(15),{cost:7,days:2});assert.deepEqual(mundane(50,2),{cost:25,days:3});});
+test("reject obsolete edition arguments and invalid workers",()=>{assert.throws(()=>mundane(15,"legacy"));assert.throws(()=>mundane(15,"2024",1));assert.throws(()=>mundane(10,0));assert.throws(()=>mundane(-1));});

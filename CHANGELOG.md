@@ -1,0 +1,6 @@
+# 0.1.1
+- Reglamento exclusivo D&D 2024; eliminado selector y cálculo de edición antigua.
+- API experimental `mundane(price, workers = 1)` sustituye la firma anterior.
+- Constantes centralizadas y carpetas de reglas oficiales/caseras separadas.
+- Documentación y pruebas actualizadas.
+- Auditoría T01 del 25 de noviembre de 2026. API experimental y eventos nativos comprobados en un mundo aislado de Foundry 14.370 y D&D5e 6.0.6. Reglas oficiales 2024, licencias y discrepancias documentadas. [Informe T01](docs/T01-COMPATIBILITY.md)
