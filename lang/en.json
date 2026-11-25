@@ -3,6 +3,7 @@
     "Settings": {
       "Enabled": "Enable durability",
       "CraftingEnabled": "Enable D&D 2024 crafting",
+      "AdvancedEnabled": "Enable advanced crafting (house rules)",
       "AutomaticWear": "Automatic weapon wear (house rule)",
       "AutomaticWearHint": "Apply wear to tracked weapons after a critical attack roll or a fumble."
     },
@@ -13,6 +14,7 @@
       "Stack": "Split the stack to adjust durability for a single item.",
       "Adjustment": "Durability adjustment",
       "Maximum": "Maximum durability",
+      "Quality": "Craftsmanship",
       "Apply": "Apply adjustment",
       "MagicalIntegrity": "Magical integrity",
       "MagicalAdjustment": "Magical integrity adjustment",
@@ -29,6 +31,14 @@
       "unstable": "Unstable",
       "critical": "Critical",
       "dormant": "Dormant"
+    },
+    "Quality": {
+      "poor": "Poor",
+      "normal": "Standard",
+      "good": "Good",
+      "excellent": "Excellent",
+      "superior": "Superior",
+      "masterpiece": "Masterpiece"
     },
     "Condition": {
       "perfect": "Perfect",

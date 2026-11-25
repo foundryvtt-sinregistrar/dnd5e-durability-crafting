@@ -108,7 +108,9 @@ export function createDurabilityPersistence() {
     readMagicalIntegrity: item => readDurability(item, MAGICAL_INTEGRITY_FLAG),
     async initializeMagicalIntegrity(item, options) { return mutate(item, "initialize", MAGICAL_MAXIMUM, options, "magical"); },
     async adjustMagicalIntegrity(item, delta, options) { return mutate(item, "adjust", delta, options, "magical"); },
-    async initialize(item, max = 100, options) { return mutate(item, "initialize", max, options); },
+    async initialize(item, max = item?.getFlag?.(MODULE_ID, "craftsmanship.durabilityMax") ?? 100, options) {
+      return mutate(item, "initialize", max, options);
+    },
     async adjust(item, delta, options) { return mutate(item, "adjust", delta, options); },
     async migrate(item) { return write(item, migrateDurability); },
     async wear(item, messageId, loss, author) {

@@ -25,4 +25,4 @@ En Foundry 14.370 y D&D5e 6.0.6 se fabricó una ballesta pesada de 50 po con dos
 
 ## Ampliaciones propias previstas
 
-- Modos futuros de materiales reales y mixto. El perfil avanzado propone el modo mixto. El modo económico usa las reservas de T06.
+- Los modos de existencias y mixto son opciones caseras de T08. [Materiales, calidad y talleres](MATERIALS.md)

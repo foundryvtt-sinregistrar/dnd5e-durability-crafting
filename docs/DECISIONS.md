@@ -34,3 +34,7 @@ D001: módulo único, motores independientes. D002: flags sin modificar modelos 
 ## T07
 
 - D004 y D016. Fabricación oficial de D&D 2024 con tablas por rareza y excepciones explícitas. La restauración aprobada es casera y usa un flag de integridad mágica con revisión propia. Comparte el cierre de órdenes de servicio de T05. [Contrato y validación](MAGIC-CRAFTING.md)
+
+## T08
+
+- D017. Las opciones avanzadas se eligen por orden. La disponibilidad, los precios y ubicaciones configurados los fija el GM. La calidad aplica los multiplicadores documentados, la progresión exige una adjudicación por trabajo y el calendario nativo delimita turnos. [Contrato y validación](MATERIALS.md)

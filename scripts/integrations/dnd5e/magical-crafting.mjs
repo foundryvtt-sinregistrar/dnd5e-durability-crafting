@@ -65,10 +65,10 @@ export function checkMagicBase(actor, plan) {
   return base;
 }
 
-export async function buildMagicRecipe(actor, options, workers) {
+export async function buildMagicRecipe(actor, options, workers, crafter = actor) {
   const { kind, baseUuid, baseItemId, spellId, componentsAvailable, componentValueCopper } = options;
   if (kind === "spellScroll") {
-    const spell = preparedSpell(actor, spellId);
+    const spell = preparedSpell(crafter, spellId);
     if (spell.system.properties.has("material") && componentsAvailable !== true) throw new Error("Confirm the spell components");
     const component = spell.system.materials;
     let componentCopper = 0;
@@ -107,7 +107,7 @@ export async function buildMagicRecipe(actor, options, workers) {
   if (result.system.activities.some(activity => activity.type === "cast" && !activity.spell.uuid)
     && !selectedSpells.length) throw new Error("Specify the spells cast by the item");
   const known = required.map(uuid => {
-    const spell = actor.items.find(item => item.type === "spell" && (item.uuid === uuid || item._stats.compendiumSource === uuid));
+    const spell = crafter.items.find(item => item.type === "spell" && (item.uuid === uuid || item._stats.compendiumSource === uuid));
     if (!spell) throw new Error("The crafter does not know a spell cast by the item");
     return spell.id;
   });
@@ -121,14 +121,13 @@ export async function buildMagicRecipe(actor, options, workers) {
   return { resultUuid: result.uuid, quote, magic };
 }
 
-export function verifyMagicWorkers(actors, plan) {
+export function verifyMagicWorkers(actors, plan, workshopSuppliesTool = false) {
   const competencies = actors.map(getProfessionCompetencies);
   const needsTool = plan.kind !== "spellScroll" || !competencies[0].arcana.proficient;
   if (plan.kind === "magic" && competencies.some(entry => !entry.arcana.proficient)) throw new Error("Each crafter needs Arcana");
   if (needsTool && (competencies.some(entry => !entry.tools.some(tool => tool.key === plan.tool && tool.proficient))
-    || !actors[0].items.some(item => item.type === "tool" && item.system.type.baseItem === plan.tool && item.system.quantity > 0))) {
+    || (!workshopSuppliesTool && !actors[0].items.some(item => item.type === "tool" && item.system.type.baseItem === plan.tool && item.system.quantity > 0)))) {
     throw new Error("The required tool and proficiency are needed");
   }
   for (const spellId of plan.spellIds) preparedSpell(actors[0], spellId);
-  checkMagicBase(actors[0], plan);
 }

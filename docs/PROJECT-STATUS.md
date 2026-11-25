@@ -35,4 +35,8 @@ Fabricación ordinaria por UUID con reserva de monedas, registro de jornadas, ca
 
 Fabricación mágica oficial, pociones de curación y pergaminos, e integridad y restauración caseras. Pasaron 24 pruebas de Node y la integración en Foundry 14.370 y D&D5e 6.0.6, con cobro único, recarga e independencia de ambos tipos de integridad. [Resultados](MAGIC-CRAFTING.md)
 
-La siguiente tarea es T08, materiales, calidad, progresión, talleres, PNJ y calendario.
+## T08 completada · 25 de noviembre de 2026
+
+Opciones caseras explícitas para materiales, recolección, calidad, XP, talleres, encargos a PNJ y calendario. Pasaron 27 pruebas de Node y la integración en Foundry 14.370 y D&D5e 6.0.6, incluida recarga de existencias, calidad y recibos. [Resultados](MATERIALS.md)
+
+La siguiente tarea es T09, validación de conjunto, licencia y empaquetado.
