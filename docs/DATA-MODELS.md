@@ -1,2 +1,15 @@
 # Datos
-Implementado: flag `flags.dnd5e-durability-crafting.durability` con `{schemaVersion:1,physical:{value,max}}`. Futuro: magical:{enabled,value,max}; crafting:{material,quality,profession,recipeUuid,creatorUuid,createdAt}; maintenance:{lastMaintenance,lastRepair,repairCount}. Decidir migración antes de cambiar esquema. Estado derivado. Actor: profesiones por ID con XP, especializaciones y recetas conocidas. Receta: ID, UUID resultado/base, reglaset, requisitos, entradas, horas, coste, instalaciones. Orden: ID, actor/item UUID, participantes, estado, trabajo requerido/realizado, recursos reservados, historial, idempotency key y versión. Estados proposed/reserved/active/paused/completed/cancelled/failed. No usar tiempo real: worldTime más jornadas asignadas; retroceso no concede progreso. Evitar doble imputación de horas y duplicación de objetos. Compendios previstos: materials, recipes-mundane, recipes-magical, professions, workshops, crafting-equipment, crafting-effects; tipo documental y creación pendientes.
+
+## Esquema persistido para durabilidad
+
+El flag de Item es `flags.dnd5e-durability-crafting.durability`. La versión 2 contiene `schemaVersion`, `physical: { value, max }` y `revision`. Cada inicialización o ajuste guarda la última operación como `lastOperation: { id, itemUuid, type, argument, fromRevision }`. Las migraciones de la versión 1 conservan también el flag original en `migrationBackup`. El estado de desgaste se deriva de `physical`.
+
+Los documentos individuales tienen cantidad 1. Para una pila histórica, se conserva el dato hasta dividirla con el sistema nativo. Un token vinculado comparte el documento base y un token sintético puede guardar un reemplazo propio. [Contrato y validación de T02](T02-PERSISTENCE.md)
+
+## Modelos previstos
+
+- Item. Integridad mágica `magical: { enabled, value, max }`, fabricación `crafting: { material, quality, profession, recipeUuid, creatorUuid, createdAt }` y mantenimiento `maintenance: { lastMaintenance, lastRepair, repairCount }`.
+- Actor. Profesiones por ID con XP, especializaciones y recetas conocidas.
+- Receta. ID, UUID de resultado y base, procedencia, requisitos, entradas, horas, coste e instalaciones.
+- Orden. ID, UUID de Actor e Item, participantes, estado, trabajo requerido y realizado, recursos reservados, historial, identificador de operación y versión. Estados previstos `proposed`, `reserved`, `active`, `paused`, `completed`, `cancelled` y `failed`. El tiempo de mundo se combina con jornadas asignadas. El retroceso no concede progreso. Evitar la doble imputación de horas y la duplicación de objetos.
+- Compendios previstos. Materiales, recetas ordinarias y mágicas, profesiones, talleres, equipo y efectos de fabricación. El tipo documental y la creación están pendientes.

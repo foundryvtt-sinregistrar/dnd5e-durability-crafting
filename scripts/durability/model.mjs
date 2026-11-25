@@ -9,5 +9,5 @@ export function condition(value, max) {
 export function change(data, delta) {
   if (!Number.isSafeInteger(delta)) throw new TypeError("Invalid delta");
   const d = normalize(data.value, data.max);
-  return normalize(d.value + delta, d.max);
+  return { value: d.value + Math.min(d.max - d.value, Math.max(-d.value, delta)), max: d.max };
 }
