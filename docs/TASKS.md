@@ -6,5 +6,5 @@
 - [x] T05: reparación, mantenimiento y costes; validar balances y cancelaciones. [Reglas aprobadas y resultados](REPAIR.md)
 - [x] T06: recetas normales, moneda y órdenes con tiempo laboral; sin duplicaciones. [Fabricación ordinaria y pruebas](CRAFTING.md)
 - [x] T07: encantamiento, restauración, excepciones y reglas oficiales 2024 separadas de ampliaciones caseras. [Fabricación y restauración verificadas](MAGIC-CRAFTING.md)
-- [ ] T08: materiales, calidad, XP, talleres, PNJ y calendario.
+- [x] T08: materiales, calidad, XP, talleres, PNJ y calendario. [Opciones y validación](MATERIALS.md)
 - [ ] T09: pruebas completas, revisión licencia y empaquetado release.

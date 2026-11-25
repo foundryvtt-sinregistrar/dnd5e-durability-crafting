@@ -13,6 +13,12 @@ export function getActorOrder(actor, id) {
   return order?.actorUuid === actor.uuid ? foundry.utils.deepClone(order) : null;
 }
 
+export function listWorldOrders() {
+  const tokens = game.scenes.contents.flatMap(scene => scene.tokens.filter(token => !token.isLinked).map(token => token.actor));
+  return [...game.actors, ...tokens.filter(Boolean)].flatMap(actor => Object.values(actor.getFlag(MODULE_ID, "workOrders") ?? {})
+    .filter(order => order?.actorUuid === actor.uuid));
+}
+
 export function createActorOrderStore(assertAuthority, enqueue = createUuidQueue()) {
 
   async function withActor(actor, run) {

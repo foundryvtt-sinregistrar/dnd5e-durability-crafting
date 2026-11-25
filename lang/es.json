@@ -3,6 +3,7 @@
     "Settings": {
       "Enabled": "Activar durabilidad",
       "CraftingEnabled": "Activar fabricación de D&D 2024",
+      "AdvancedEnabled": "Activar fabricación avanzada (reglas caseras)",
       "AutomaticWear": "Desgaste automático de armas (regla casera)",
       "AutomaticWearHint": "Aplica desgaste a las armas registradas tras una tirada de ataque crítica o una pifia."
     },
@@ -13,6 +14,7 @@
       "Stack": "Divide la pila para ajustar la durabilidad de un objeto individual.",
       "Adjustment": "Ajuste de durabilidad",
       "Maximum": "Durabilidad máxima",
+      "Quality": "Calidad de fabricación",
       "Apply": "Aplicar ajuste",
       "MagicalIntegrity": "Integridad mágica",
       "MagicalAdjustment": "Ajuste de integridad mágica",
@@ -29,6 +31,14 @@
       "unstable": "Inestable",
       "critical": "Crítica",
       "dormant": "Dormida"
+    },
+    "Quality": {
+      "poor": "Deficiente",
+      "normal": "Normal",
+      "good": "Buena",
+      "excellent": "Excelente",
+      "superior": "Superior",
+      "masterpiece": "Obra maestra"
     },
     "Condition": {
       "perfect": "Perfecto",

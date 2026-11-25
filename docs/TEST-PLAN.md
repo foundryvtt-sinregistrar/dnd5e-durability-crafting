@@ -35,7 +35,11 @@
 - Fabricación mágica oficial validada en Foundry 14.370 y D&D5e 6.0.6. Incluye poción, pergamino, conjuro preparado, componente consumible, reserva de objeto base, idempotencia y recarga. [Resultados](MAGIC-CRAFTING.md#validación-de-la-fabricación)
 - Restauración validada con panel, taller, Arcanos y herramienta, coste, saldo insuficiente, cancelación, reintentos y token sintético. Pasaron 24 pruebas de Node. [Resultados](MAGIC-CRAFTING.md#restauración-casera-aprobada)
 
+## Ejecutadas en T08
+
+- Veintisiete pruebas de Node, con existencias, alternativas, calidad, progresión y límites de calendario.
+- Integración en Foundry 14.370 y D&D5e 6.0.6, con recolección, reservas, falta de existencias, devolución, aforo, entrega de PNJ, recarga y deduplicación de XP. [Evidencia](MATERIALS.md#validación-de-t08)
+
 ## Pendientes por tarea
 
-- T08. Materiales, calidad, recogida, XP, talleres y calendario.
 - T09. Matriz de integración completa y verificación del paquete de distribución.

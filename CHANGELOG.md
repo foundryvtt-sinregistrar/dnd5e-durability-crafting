@@ -10,3 +10,4 @@
 - T05 añade órdenes de reparación física y mantenimiento con trabajo registrado, cobro al éxito y cancelación. [Validación](docs/REPAIR.md)
 - T06 añade fabricación ordinaria por UUID, reservas, jornadas y resultado único. Corrige el cálculo del trabajo colaborativo. [Fabricación ordinaria](docs/CRAFTING.md)
 - T07 incorpora fabricación mágica oficial de D&D 2024 y restauración casera con integridad independiente. [Fabricación y restauración](docs/MAGIC-CRAFTING.md)
+- T08 añade existencias y recolección, calidad, XP, talleres, encargos a PNJ y turnos de calendario. [Opciones avanzadas](docs/MATERIALS.md)

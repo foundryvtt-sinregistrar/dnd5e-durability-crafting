@@ -10,6 +10,8 @@ El mismo flag de Item incluye `maintenance` tras un servicio completado. Las ór
 
 La integridad mágica usa el flag independiente `magicalIntegrity`, con `magical: {value,max}`, revisión y recibo. Los servicios de tipo `restoration` escriben ese flag y registran ahí la fecha y el contador de restauraciones. [Contrato T07](MAGIC-CRAFTING.md#restauración-casera-aprobada)
 
+T08 guarda catálogo, talleres y servicios de PNJ en el ajuste mundial `advancedCatalog`. Los flags `materialStock` y `professionProgress` se vinculan al UUID del Actor. Las reservas, recolección y recibos de XP usan `workOrders`. El resultado de fabricación guarda su grado y máximo inicial en el flag `craftsmanship`. [Contrato T08](MATERIALS.md)
+
 ## Modelos previstos
 
 - Item. Integridad mágica `magical: { enabled, value, max }`, fabricación `crafting: { material, quality, profession, recipeUuid, creatorUuid, createdAt }` y mantenimiento `maintenance: { lastMaintenance, lastRepair, repairCount }`.

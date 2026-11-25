@@ -1,4 +1,7 @@
 <section class="dcf-content">
+  {{#if qualityLabel}}
+  <p>{{localize "DCF.Panel.Quality"}} · {{qualityLabel}}</p>
+  {{/if}}
   {{#if physical}}
   <div class="dcf-status">
     <strong>{{conditionLabel}}</strong>
@@ -20,7 +23,7 @@
     {{else}}
     <input name="mode" type="hidden" value="initialize">
     <label for="{{fieldId}}">{{localize "DCF.Panel.Maximum"}}</label>
-    <input id="{{fieldId}}" name="amount" type="number" step="1" min="1" value="100" required>
+    <input id="{{fieldId}}" name="amount" type="number" step="1" min="1" value="{{initialMaximum}}" required>
     {{/if}}
   </div>
   <button type="submit">

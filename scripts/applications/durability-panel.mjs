@@ -36,6 +36,7 @@ class DurabilityPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     const item = await fromUuid(this.itemUuid);
     const physical = readPhysical(item);
     const magical = item ? readDurability(item, MAGICAL_INTEGRITY_FLAG)?.magical : null;
+    const craftsmanship = item?.getFlag(MODULE_ID, "craftsmanship");
     const editable = durabilityEnabled() && isPhysicalEquipment(item)
       && item.system.quantity === 1 && canWriteDurability(item);
     return {
@@ -43,6 +44,8 @@ class DurabilityPanel extends HandlebarsApplicationMixin(ApplicationV2) {
       fieldId: `${this.id}-amount`,
       conditionLabel: physical && statusLabel(physical),
       magicalLabel: magical && localize(`MagicCondition.${magicalCondition(magical)}`),
+      qualityLabel: craftsmanship?.grade && localize(`Quality.${craftsmanship.grade}`),
+      initialMaximum: craftsmanship?.durabilityMax ?? 100,
       grouped: item?.system.quantity > 1
     };
   }
