@@ -20,6 +20,11 @@
 - Catorce pruebas de Node. Se verificaron niveles fraccionarios, claves nativas y procedencia 2024.
 - Los 23 UUID resolvieron antes y después de activar Babele y la traducción española. Los 23 nombres cambiaron y las competencias permanecieron iguales. [Evidencia](PROFESSIONS.md#validación-de-t04)
 
+## Avance de T05
+
+- Dieciséis pruebas de Node. La vista previa cubre las cinco CD, coste proporcional, fracciones y metas inválidas.
+- Foundry 14.370 y D&D5e 6.0.6. Se comprobaron precios en oro y plata, conservación del saldo y del flag histórico, y rechazo de una pila. [Vista previa](REPAIR.md#vista-previa-de-t05)
+
 ## Pendientes por tarea
 
 - T05. Reparación con inventario insuficiente, balance y cancelación.

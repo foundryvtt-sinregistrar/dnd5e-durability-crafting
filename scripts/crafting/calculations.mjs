@@ -6,5 +6,5 @@ export function mundane(price, workers = 1) {
 }
 export function repairCost(price, current, target, max) {
   if (![price,current,target,max].every(Number.isFinite) || price < 0 || max <= 0 || current < 0 || target < current || target > max) throw new TypeError("Invalid repair parameters");
-  return price * .5 * (target-current)/max;
+  return price * .5 * ((target - current) / max);
 }

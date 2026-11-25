@@ -23,4 +23,8 @@ La ficha de objeto y el inventario muestran la integridad y abren un panel local
 
 Se mapearon las 23 herramientas del catálogo de profesiones a sus claves y UUID de D&D 2024, y Arcanos a `arc`. Las 23 herramientas cambiaron de nombre al activar Babele y la traducción española del SRD, con el mismo resultado de competencias antes y después. [Evidencia](PROFESSIONS.md#validación-de-t04)
 
-La siguiente tarea es T05, mantenimiento y reparación física.
+## T05 en curso · 25 de noviembre de 2026
+
+La rama `t05-reparacion-mantenimiento` incorpora una vista previa de reparación física con la fórmula y las CD documentadas. Se verificaron dos denominaciones, un coste fraccionario, las metas inválidas y la consulta de flags de esquema 1 en el mundo aislado. Las 16 pruebas de Node pasaron.
+
+El siguiente paso depende de aprobar las reglas caseras que estaban abiertas en la especificación, incluidas duración, taller, redondeo, fallo, cancelación y mantenimiento. La prueba de cobro y cancelación, el merge de T05 y la siguiente tarea siguen pendientes. [Propuesta](REPAIR.md#reglas-caseras-propuestas-para-aprobación)

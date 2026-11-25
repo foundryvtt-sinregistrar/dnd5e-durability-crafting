@@ -3,7 +3,7 @@
 - [x] T02: persistencia robusta, migraciones, gestión de pilas y permisos; pruebas de recarga y transferencia. [Contrato, resultados y límite del movimiento de botín de PNJ](T02-PERSISTENCE.md)
 - [x] T03: UI localizada y desgaste manual/automático opt-in; no eventos duplicados. [Interfaz, reglas caseras y pruebas](T03-DURABILITY.md)
 - [x] T04: mapear competencias por ID en D&D 2024; probar Babele. [Mapeo y comprobación](PROFESSIONS.md)
-- [ ] T05: reparación, mantenimiento y costes; validar balances y cancelaciones.
+- [ ] T05: reparación, mantenimiento y costes; validar balances y cancelaciones. Vista previa verificada. [Reglas caseras pendientes de aprobación](REPAIR.md#reglas-caseras-propuestas-para-aprobación)
 - [ ] T06: recetas normales, moneda y órdenes con tiempo laboral; sin duplicaciones.
 - [ ] T07: encantamiento, restauración, excepciones y reglas oficiales 2024 separadas de ampliaciones caseras.
 - [ ] T08: materiales, calidad, XP, talleres, PNJ y calendario.
