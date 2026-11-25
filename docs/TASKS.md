@@ -5,6 +5,6 @@
 - [x] T04: mapear competencias por ID en D&D 2024; probar Babele. [Mapeo y comprobación](PROFESSIONS.md)
 - [x] T05: reparación, mantenimiento y costes; validar balances y cancelaciones. [Reglas aprobadas y resultados](REPAIR.md)
 - [x] T06: recetas normales, moneda y órdenes con tiempo laboral; sin duplicaciones. [Fabricación ordinaria y pruebas](CRAFTING.md)
-- [ ] T07: encantamiento, restauración, excepciones y reglas oficiales 2024 separadas de ampliaciones caseras. Fabricación oficial validada. [Restauración casera pendiente de aprobación](MAGIC-CRAFTING.md#restauración-casera-propuesta-para-aprobación)
+- [x] T07: encantamiento, restauración, excepciones y reglas oficiales 2024 separadas de ampliaciones caseras. [Fabricación y restauración verificadas](MAGIC-CRAFTING.md)
 - [ ] T08: materiales, calidad, XP, talleres, PNJ y calendario.
 - [ ] T09: pruebas completas, revisión licencia y empaquetado release.

@@ -1,23 +1,23 @@
 import { SCHEMA_VERSION } from "../core/constants.mjs";
 import { change, normalize } from "./model.mjs";
 
-export function migrateDurability(data) {
+export function migrateDurability(data, axis = "physical") {
   if (data === null) return null;
   if (data?.schemaVersion !== 1 && data?.schemaVersion !== SCHEMA_VERSION) {
     throw new Error("Unsupported durability schema");
   }
-  const physical = normalize(data.physical?.value, data.physical?.max);
+  const integrity = normalize(data[axis]?.value, data[axis]?.max);
   if (data.schemaVersion === 1) {
-    return { ...data, schemaVersion: SCHEMA_VERSION, physical, revision: 0, migrationBackup: structuredClone(data) };
+    return { ...data, schemaVersion: SCHEMA_VERSION, [axis]: integrity, revision: 0, migrationBackup: structuredClone(data) };
   }
-  if (!Number.isSafeInteger(data.revision) || data.revision < 0 || data.physical.value !== physical.value) {
+  if (!Number.isSafeInteger(data.revision) || data.revision < 0 || data[axis].value !== integrity.value) {
     throw new Error("Invalid persisted durability");
   }
   return data;
 }
 
-export function durabilityOperation(data, { id, itemUuid, type, argument, expectedRevision }) {
-  const state = migrateDurability(data);
+export function durabilityOperation(data, { id, itemUuid, type, argument, expectedRevision }, axis = "physical") {
+  const state = migrateDurability(data, axis);
   const revision = state?.revision ?? 0;
   const last = state?.lastOperation;
   if (last?.itemUuid === itemUuid && last.id === id) {
@@ -33,11 +33,11 @@ export function durabilityOperation(data, { id, itemUuid, type, argument, expect
 
   if (type === "initialize" && state) throw new Error("Already initialized");
   if (type === "adjust" && !state) throw new Error("Initialize item first");
-  const physical = type === "initialize" ? normalize(argument, argument) : change(state.physical, argument);
+  const integrity = type === "initialize" ? normalize(argument, argument) : change(state[axis], argument);
   return {
     ...state,
     schemaVersion: SCHEMA_VERSION,
-    physical,
+    [axis]: integrity,
     revision: revision + 1,
     lastOperation: { id, itemUuid, type, argument, fromRevision: revision }
   };

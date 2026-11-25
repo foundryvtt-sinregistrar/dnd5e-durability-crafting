@@ -30,3 +30,7 @@ D001: módulo único, motores independientes. D002: flags sin modificar modelos 
 ## T06
 
 - D007 y D015. La fabricación ordinaria registra intervalos acreditados por el GM. El reloj marca cuándo ha transcurrido un turno y facilita detectar solapamientos. El resultado y el recibo de cierre van en la misma actualización del Actor. Reparación y fabricación comparten una cola de órdenes por Actor. [Contrato y validación](CRAFTING.md)
+
+## T07
+
+- D004 y D016. Fabricación oficial de D&D 2024 con tablas por rareza y excepciones explícitas. La restauración aprobada es casera y usa un flag de integridad mágica con revisión propia. Comparte el cierre de órdenes de servicio de T05. [Contrato y validación](MAGIC-CRAFTING.md)

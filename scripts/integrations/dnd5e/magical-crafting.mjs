@@ -34,6 +34,10 @@ function category(item) {
   return Object.hasOwn(TOOLS_BY_CATEGORY, type) ? type : "wondrous";
 }
 
+export function allowsMagicTool(item, tool) {
+  return TOOLS_BY_CATEGORY[category(item)].includes(tool);
+}
+
 export async function magicTemplate(uuid) {
   const item = await fromUuid(uuid);
   if (item?.documentName !== "Item" || item.isEmbedded || item.system.source?.rules !== "2024"
@@ -95,7 +99,7 @@ export async function buildMagicRecipe(actor, options, workers) {
   const base = baseUuid ? await baseObject(baseUuid, result) : null;
   const tool = options.tool;
   const ordinaryTool = base && resultCategory === "wondrous" && options.baseTool === tool;
-  if (!TOOLS_BY_CATEGORY[resultCategory].includes(tool) && !ordinaryTool) throw new Error("Invalid tool for this magic item category");
+  if (!allowsMagicTool(result, tool) && !ordinaryTool) throw new Error("Invalid tool for this magic item category");
   const selectedSpells = options.spellIds ?? [];
   if (!Array.isArray(selectedSpells) || selectedSpells.some(id => typeof id !== "string")) throw new TypeError("Invalid spell IDs");
   const required = result.system.activities.filter(activity => activity.type === "cast" && activity.spell.uuid)

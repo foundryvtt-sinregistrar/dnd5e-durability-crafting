@@ -1,10 +1,12 @@
-import { DURABILITY_FLAG, MODULE_ID } from "../../core/constants.mjs";
+import { DURABILITY_FLAG, MAGICAL_INTEGRITY_FLAG, MODULE_ID } from "../../core/constants.mjs";
 import { attackWear } from "../../durability/wear.mjs";
 import { canWriteDurability, durabilityEnabled, readDurability } from "../foundry/durability.mjs";
 
 export function preserveDurabilityAsGear(item, gear) {
-  const data = readDurability(item);
-  if (data !== null) gear.updateSource({ [`flags.${MODULE_ID}.${DURABILITY_FLAG}`]: data });
+  for (const flag of [DURABILITY_FLAG, MAGICAL_INTEGRITY_FLAG]) {
+    const data = readDurability(item, flag);
+    if (data !== null) gear.updateSource({ [`flags.${MODULE_ID}.${flag}`]: data });
+  }
 }
 
 export function observeAttackWear(wear) {

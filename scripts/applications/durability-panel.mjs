@@ -1,7 +1,8 @@
-import { MODULE_ID } from "../core/constants.mjs";
+import { MAGICAL_INTEGRITY_FLAG, MODULE_ID } from "../core/constants.mjs";
 import { condition } from "../durability/model.mjs";
+import { magicalCondition } from "../enchanting/restoration.mjs";
 import {
-  canWriteDurability, durabilityEnabled, isPhysicalEquipment, readDurability
+  canWriteDurability, durabilityEnabled, isMagicallyTrackable, isPhysicalEquipment, readDurability
 } from "../integrations/foundry/durability.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -34,22 +35,27 @@ class DurabilityPanel extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext() {
     const item = await fromUuid(this.itemUuid);
     const physical = readPhysical(item);
+    const magical = item ? readDurability(item, MAGICAL_INTEGRITY_FLAG)?.magical : null;
     const editable = durabilityEnabled() && isPhysicalEquipment(item)
       && item.system.quantity === 1 && canWriteDurability(item);
     return {
-      physical, editable,
+      physical, editable, magical, editableMagic: editable && isMagicallyTrackable(item),
       fieldId: `${this.id}-amount`,
       conditionLabel: physical && statusLabel(physical),
+      magicalLabel: magical && localize(`MagicCondition.${magicalCondition(magical)}`),
       grouped: item?.system.quantity > 1
     };
   }
 
-  static async submit(_event, _form, formData) {
+  static async submit(event, _form, formData) {
     try {
       const item = await fromUuid(this.itemUuid);
       const api = game.modules.get(MODULE_ID).api;
       const amount = Number(formData.object.amount);
-      if (formData.object.mode === "adjust") await api.adjust(item, amount);
+      const mode = event.submitter?.dataset.dcfMode ?? formData.object.mode;
+      if (mode === "magic-initialize") await api.initializeMagicalIntegrity(item);
+      else if (mode === "magic-adjust") await api.adjustMagicalIntegrity(item, Number(formData.object.magicAmount));
+      else if (mode === "adjust") await api.adjust(item, amount);
       else await api.initialize(item, amount);
       await this.render();
     } catch (error) {
@@ -119,6 +125,13 @@ export function registerDurabilitySheets() {
   }
   Hooks.on("updateItem", item => {
     void foundry.applications.instances.get(panelId(item))?.render();
+  });
+  Hooks.on("updateActor", (actor, changes) => {
+    if (!Array.isArray(changes.items)) return;
+    for (const entry of changes.items) {
+      const item = actor.items.get(entry._id);
+      if (item) void foundry.applications.instances.get(panelId(item))?.render();
+    }
   });
   Hooks.on("deleteItem", item => {
     void foundry.applications.instances.get(panelId(item))?.close();
