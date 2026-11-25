@@ -13,3 +13,8 @@ D001: módulo único, motores independientes. D002: flags sin modificar modelos 
 - D002. La versión 2 guarda el respaldo de la versión 1 en el flag y reemplaza la instantánea completa al escribir en un Actor sintético. Una pila histórica mantiene su valor al dividirse y cada unidad se ajusta por separado.
 - D011. Solo escribe el GM completo y conectado que Foundry designa. La cola por UUID y el registro de la última operación coordinan las escrituras de la API. Las revisiones permiten detectar que un reintento perdió vigencia.
 - D012. El sistema nativo se encarga de pilas e inventario. `dnd5e.getAsGear` conserva el flag al reconstruir botín de PNJ. Se admite copiar ese botín y se deja documentado el límite del movimiento de D&D5e 6.0.6. [Informe T02](T02-PERSISTENCE.md)
+
+## T03
+
+- D005. El desgaste automático está desactivado por defecto. Un solo mensaje de ataque puede causar desgaste básico en el arma registrada. Se conservan los 64 últimos identificadores de mensaje por Item dentro de la misma escritura que cambia la durabilidad.
+- D013. La interfaz se integra mediante los hooks de render de D&D5e y un panel ApplicationV2. La visibilidad de los datos sigue los permisos de las fichas y las escrituras conservan la autoridad de T02.

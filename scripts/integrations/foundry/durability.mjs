@@ -1,11 +1,31 @@
 import { DURABILITY_FLAG, MODULE_ID } from "../../core/constants.mjs";
 import { durabilityOperation, migrateDurability } from "../../durability/state.mjs";
+import { recordAttackWear } from "../../durability/wear.mjs";
 
 const flagPath = `flags.${MODULE_ID}.${DURABILITY_FLAG}`;
 
 export function readDurability(item) {
   if (item?.documentName !== "Item") throw new TypeError("Expected an Item document");
   return foundry.utils.deepClone(item.getFlag(MODULE_ID, DURABILITY_FLAG) ?? null);
+}
+
+export function durabilityEnabled() {
+  return game.system.id === "dnd5e" && game.settings.get("dnd5e", "rulesVersion") === "modern"
+    && game.settings.get(MODULE_ID, "enabled");
+}
+
+export function isPhysicalEquipment(item) {
+  return Number.isSafeInteger(item?.system?.quantity) && item.system.quantity > 0 && item.type !== "consumable";
+}
+
+export function canWriteDurability(item) {
+  if (item?.inCompendium) return false;
+  try {
+    assertAuthority(item);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function assertAuthority(item) {
@@ -73,6 +93,14 @@ export function createDurabilityPersistence() {
     read: readDurability,
     async initialize(item, max = 100, options) { return mutate(item, "initialize", max, options); },
     async adjust(item, delta, options) { return mutate(item, "adjust", delta, options); },
-    async migrate(item) { return write(item, migrateDurability); }
+    async migrate(item) { return write(item, migrateDurability); },
+    async wear(item, messageId, loss, author) {
+      return write(item, (state, current) => {
+        if (!game.settings.get(MODULE_ID, "automaticWear") || current.type !== "weapon"
+          || current.system.quantity !== 1 || current.system.rarities?.has("artifact")
+          || !current.canUserModify(author, "update")) return null;
+        return recordAttackWear(state, { itemUuid: current.uuid, messageId, loss });
+      });
+    }
   };
 }

@@ -13,5 +13,7 @@ console.log(api.read(item));
 ```
 Para trabajar con una unidad de una pila, usa la opción nativa **Dividir pila** antes de ajustar la durabilidad. Consulta la migración desde el esquema 1, los reintentos y los flujos de transferencia documentados. Ejecuta `npm test` con Node.js 22 o compatible. [Persistencia de durabilidad](docs/T02-PERSISTENCE.md)
 
+En la ficha de un objeto, el botón con icono de indicador abre su panel de durabilidad. Los objetos registrados muestran el valor actual en el inventario. El desgaste automático de armas se activa por separado en los ajustes del módulo. [Interfaz y desgaste básico](docs/T03-DURABILITY.md)
+
 ## Rules / Reglamento
 D&D 2024 only. No legacy rules engine. / Exclusivamente D&D 2024; sin selector de edición. La API experimental cambia a `mundane(price, workers = 1)`.

@@ -3,3 +3,5 @@ Integridad física: 100 perfecto, 75–99 conservado, 50–74 desgaste, 25–49 
 Máximos propuestos: armas y escudos 100, armadura ligera 80, media 120, pesada 150, herramientas 60, foco 80, ropa 50, equipo 60. Rareza multiplicadores 1/1.25/1.5/2/3 opcionales; artefactos especiales. Eventos propuestos: ataque 1, pifia de ataque 5, crítico 2, impacto recibido 1, crítico recibido 5, ácido 10, herramienta 1. Definir precedencia para no sumar eventos accidentalmente. No automatizar deterioro por clima o tiempo hasta disponer de motor y reglas configuradas. Objetos apilados requieren separación explícita.
 
 El daño directo a un objeto y las tiradas de ataque se describen en la [referencia oficial de D&D 2024](DND5E-RULES-REFERENCE.md#daño-a-objetos-y-reparar).
+
+T03 implementa el ajuste manual y el desgaste básico optativo de armas registradas, con 2 puntos por crítico y 5 por pifia. Un mensaje de ataque aplica como máximo una pérdida, usando la mayor si incluye varios resultados. Los umbrales se muestran en la interfaz. Las penalizaciones mecánicas y los demás disparadores siguen como propuestas. [Implementación y pruebas](T03-DURABILITY.md)

@@ -10,9 +10,13 @@
 - `npm test` en Node.js 24.17.0. Diez pruebas pasaron. Se añadieron migración y respaldo, revisiones y reintentos vinculados al UUID, rechazo de esquemas desconocidos y saturación de enteros.
 - Mundo aislado en Foundry 14.370 con D&D5e 6.0.6. Se validaron la migración y su persistencia, la cola por Item, la recuperación tras cancelar una escritura, el relevo entre dos GM, el aislamiento de tokens, los permisos y la recarga después de dividir y transferir. El informe registra la limitación del movimiento nativo de botín reconstruido de PNJ. [Evidencia y reproducción](T02-PERSISTENCE.md)
 
+## Ejecutadas en T03
+
+- Doce pruebas de Node. Clasificación de críticos y pifias, selección de una sola pérdida y deduplicación tras otras escrituras.
+- Mundo aislado con Foundry 14.370 y D&D5e 6.0.6. Se comprobaron panel e inventario en inglés y español, edición del GM, lectura por jugador, crítico y pifia nativos con ajuste optativo, duplicado y token sintético. [Evidencia y reproducción](T03-DURABILITY.md)
+
 ## Pendientes por tarea
 
-- T03. Interfaz localizada, deduplicación en los flujos automatizados, críticos y efectos reversibles.
 - T04. Mapeo completo de herramientas y verificación con Babele.
 - T05. Reparación con inventario insuficiente, balance y cancelación.
 - T06–T08. Trabajo colaborativo, moneda y redondeo, reserva y consumo, trabajo ante retrocesos del tiempo, conjuros y consumibles, casos de desconexión y recuperación.
