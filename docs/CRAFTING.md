@@ -1,13 +1,28 @@
 # Diseño del módulo para fabricación
 
-La [referencia oficial de D&D 2024](DND5E-RULES-REFERENCE.md) contiene las reglas de fabricación ordinaria y mágica, pociones de curación y pergaminos. Se aplicarán por separado a partir de T06 y T07.
+La [referencia oficial de D&D 2024](DND5E-RULES-REFERENCE.md) contiene las reglas de fabricación ordinaria y mágica, pociones de curación y pergaminos. T06 implementa la fabricación ordinaria.
 
-## Estado de la API experimental
+## Fabricación ordinaria
 
-`mundane(price, workers = 1)` recibe un precio en po y redondea la mitad hacia abajo a po enteras. Devuelve días enteros calculados como `Math.ceil(price / (10 * workers))`. Con 50 po y dos participantes devuelve 3 días, mientras que la secuencia documentada en las reglas da 5 jornadas base divididas entre 2, es decir, 2,5 jornadas de 8 horas. T06 debe resolver la representación de fracciones, el redondeo monetario en piezas de distinta denominación y el requisito de autorización para colaboradores adicionales. La API actual acepta el número de participantes sin verificar competencias, disponibilidad de herramientas ni autorización del DM.
+`mundane(price, workers = 1)` recibe un precio en po. Calcula jornadas enteras antes de dividir entre los trabajadores. Un objeto de 50 po con dos personas requiere 2,5 jornadas de trabajo conjunto. El coste de materiales se redondea hacia abajo en la denominación entera del precio original. Un precio fraccionario se convierte a piezas de cobre antes de calcular el coste. [Reglas oficiales de fabricación de equipo](https://www.dndbeyond.com/sources/dnd/br-2024/equipment#CraftingEquipment)
+
+El ajuste **Activar fabricación de D&D 2024** permite al GM designado crear órdenes sin habilitar la durabilidad. `api.getMundaneRecipes()` devuelve daga, espada larga y ballesta pesada por UUID. Para una asignación del DM, usa `customRecipe: { resultUuid, tool }` con una plantilla independiente del mundo o del compendio y procedencia 2024. La persona que dirige el trabajo debe tener la herramienta en su inventario y poseer su competencia. Cada ayudante aporta la competencia y el trabajo. Más de un ayudante requiere `extraHelpApproved: true`.
+
+```js
+const api = game.modules.get("dnd5e-durability-crafting").api;
+const order = await api.startCrafting(actor, {
+  id: foundry.utils.randomID(), recipeId: "longsword", materialsAvailable: true
+});
+// Registra un turno una vez transcurrido en el mundo.
+await api.workCrafting(actor, order.id, { start: order.startedAt, end: order.startedAt + 28800 });
+```
+
+El coste se reserva al iniciar desde el saldo nativo del Actor. `api.cancelCrafting(actor, id)` devuelve la reserva en cobre y conserva los turnos trabajados. `api.finishCrafting(actor, id)` crea un solo resultado cuando el trabajo se completa. `api.getCraftingOrder(actor, id)` devuelve la orden con su recibo. Reloj y trabajo son independientes. Los turnos son grupos de segundos del mundo, se registran por orden cronológico y se dividen a medianoche. Cada participante tiene el límite de ocho horas por día entre las órdenes de fabricación, incluidas las canceladas.
+
+## Validación de T06
+
+En Foundry 14.370 y D&D5e 6.0.6 se fabricó una ballesta pesada de 50 po con dos trabajadores y 144.000 segundos de esfuerzo, equivalentes a 20 horas de trabajo conjunto. Se reservaron 25 po una sola vez, se rechazaron horas futuras o repetidas en otra orden y se verificó que retroceder el reloj no acreditaba trabajo. Un veto al cierre dejó la orden activa. Dos cierres y un reintento tras recargar produjeron un solo Item. Cancelar dos veces devolvió los 700 pc de una espada larga una sola vez. Un Actor sintético fabricó desde una plantilla de 5 piezas de plata por 2 piezas de plata, con el Actor base intacto. Las 20 pruebas de Node pasaron.
 
 ## Ampliaciones propias previstas
 
-- Recetas por UUID y modos económico, de materiales reales y mixto. El perfil avanzado propone el modo mixto.
-- Órdenes con reserva y consumo único de recursos, política explícita de cancelación y creación del resultado al completar.
-- Registro de jornadas de trabajo, avisos y permisos para administrar los proyectos.
+- Modos futuros de materiales reales y mixto. El perfil avanzado propone el modo mixto. El modo económico usa las reservas de T06.

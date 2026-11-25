@@ -2,6 +2,7 @@
   "DCF": {
     "Settings": {
       "Enabled": "Activar durabilidad",
+      "CraftingEnabled": "Activar fabricación de D&D 2024",
       "AutomaticWear": "Desgaste automático de armas (regla casera)",
       "AutomaticWearHint": "Aplica desgaste a las armas registradas tras una tirada de ataque crítica o una pifia."
     },

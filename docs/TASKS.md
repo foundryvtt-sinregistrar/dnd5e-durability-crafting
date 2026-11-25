@@ -4,7 +4,7 @@
 - [x] T03: UI localizada y desgaste manual/automático opt-in; no eventos duplicados. [Interfaz, reglas caseras y pruebas](T03-DURABILITY.md)
 - [x] T04: mapear competencias por ID en D&D 2024; probar Babele. [Mapeo y comprobación](PROFESSIONS.md)
 - [x] T05: reparación, mantenimiento y costes; validar balances y cancelaciones. [Reglas aprobadas y resultados](REPAIR.md)
-- [ ] T06: recetas normales, moneda y órdenes con tiempo laboral; sin duplicaciones.
+- [x] T06: recetas normales, moneda y órdenes con tiempo laboral; sin duplicaciones. [Fabricación ordinaria y pruebas](CRAFTING.md)
 - [ ] T07: encantamiento, restauración, excepciones y reglas oficiales 2024 separadas de ampliaciones caseras.
 - [ ] T08: materiales, calidad, XP, talleres, PNJ y calendario.
 - [ ] T09: pruebas completas, revisión licencia y empaquetado release.

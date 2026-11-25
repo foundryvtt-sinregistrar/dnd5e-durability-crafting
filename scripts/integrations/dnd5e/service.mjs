@@ -4,6 +4,7 @@ import { decideService, planService, recordServiceWork } from "../../repair/serv
 import { assertAuthority } from "../foundry/durability.mjs";
 import { createActorOrderStore, getActorOrder, validateOrderId } from "../foundry/orders.mjs";
 import { getRepairState, quoteRepair } from "./repair.mjs";
+import { debitCopper } from "./currency.mjs";
 
 function getService(actor, id) {
   const order = getActorOrder(actor, id);
@@ -17,8 +18,8 @@ function itemOnActor(actor, itemUuid) {
   return item;
 }
 
-export function createRepairServices(withItem) {
-  const { withActor, save } = createActorOrderStore(assertAuthority);
+export function createRepairServices(withItem, actorQueue) {
+  const { withActor, save } = createActorOrderStore(assertAuthority, actorQueue);
 
   async function startService(item, { id, type, target, facility } = {}) {
     validateOrderId(id);
@@ -84,10 +85,7 @@ export function createRepairServices(withItem) {
           }]
         };
         if (order.costCopper) {
-          const manager = dnd5e.applications.CurrencyManager;
-          const { remainder, system } = manager.getActorCurrencyUpdates(current, order.costCopper, "cp");
-          if (remainder !== 0) throw new Error("Insufficient currency for repair");
-          updates["system.currency"] = system.currency;
+          updates["system.currency"] = debitCopper(current, order.costCopper);
         }
         const result = await save(current, {
           ...next, completedAt: repairedAt, chargedCopper: order.costCopper

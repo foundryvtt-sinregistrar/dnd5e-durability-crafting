@@ -13,8 +13,7 @@ export function getActorOrder(actor, id) {
   return order?.actorUuid === actor.uuid ? foundry.utils.deepClone(order) : null;
 }
 
-export function createActorOrderStore(assertAuthority) {
-  const enqueue = createUuidQueue();
+export function createActorOrderStore(assertAuthority, enqueue = createUuidQueue()) {
 
   async function withActor(actor, run) {
     if (actor?.documentName !== "Actor" || !actor.uuid || actor.inCompendium) {
