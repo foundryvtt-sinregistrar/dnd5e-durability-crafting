@@ -1,2 +1,3 @@
 export const MODULE_ID = "dnd5e-durability-crafting";
-export const SCHEMA_VERSION = 1;
+export const DURABILITY_FLAG = "durability";
+export const SCHEMA_VERSION = 2;

@@ -1,0 +1,78 @@
+import { DURABILITY_FLAG, MODULE_ID } from "../../core/constants.mjs";
+import { durabilityOperation, migrateDurability } from "../../durability/state.mjs";
+
+const flagPath = `flags.${MODULE_ID}.${DURABILITY_FLAG}`;
+
+export function readDurability(item) {
+  if (item?.documentName !== "Item") throw new TypeError("Expected an Item document");
+  return foundry.utils.deepClone(item.getFlag(MODULE_ID, DURABILITY_FLAG) ?? null);
+}
+
+function assertAuthority(item) {
+  if (game.user?.role !== CONST.USER_ROLES.GAMEMASTER || !game.settings.get(MODULE_ID, "enabled")) {
+    throw new Error("GM and enabled module required");
+  }
+  if (game.system.id !== "dnd5e" || game.settings.get("dnd5e", "rulesVersion") !== "modern") {
+    throw new Error("D&D 2024 is required");
+  }
+  if (!game.socket?.connected) throw new Error("Active Foundry connection required");
+  if (game.users.activeGM?.id !== game.user.id) throw new Error("Only the designated GM can write durability");
+  if (item && !item.canUserModify(game.user, "update")) throw new Error("Item update permission required");
+}
+
+export function createDurabilityPersistence() {
+  const pending = new Map();
+
+  async function write(item, compute) {
+    assertAuthority();
+    if (item?.documentName !== "Item" || typeof item.uuid !== "string" || item.inCompendium) {
+      throw new TypeError("Expected a persisted world Item");
+    }
+    const uuid = item.uuid;
+    const previous = pending.get(uuid) ?? Promise.resolve();
+    const operation = previous.catch(() => {}).then(async () => {
+      const current = await fromUuid(uuid);
+      if (current?.documentName !== "Item" || current.inCompendium) throw new Error("Item no longer exists");
+      assertAuthority(current);
+      const state = readDurability(current);
+      const next = compute(state, current);
+      if (next === null || next === state) return current;
+
+      // Replace the complete flag so that Foundry applies a single snapshot to an ActorDelta.
+      const replacement = foundry.data.operators.ForcedReplacement.create(next);
+      const updated = await current.update({ [flagPath]: replacement });
+      const confirmed = updated ?? current;
+      const persisted = readDurability(confirmed);
+      if (!foundry.utils.objectsEqual(persisted, next)) throw new Error("Durability write was not confirmed");
+      return confirmed;
+    });
+    pending.set(uuid, operation);
+    try {
+      return await operation;
+    } finally {
+      if (pending.get(uuid) === operation) pending.delete(uuid);
+    }
+  }
+
+  function mutate(item, type, argument, { operationId, expectedRevision } = {}) {
+    if (operationId !== undefined || expectedRevision !== undefined) {
+      if (typeof operationId !== "string" || !/^[A-Za-z0-9_.:-]{1,128}$/.test(operationId)
+        || !Number.isSafeInteger(expectedRevision) || expectedRevision < 0) {
+        throw new TypeError("A valid operation ID and expected revision are both required");
+      }
+    }
+    const id = operationId ?? foundry.utils.randomID();
+    return write(item, (state, current) => {
+      if (current.system.quantity !== 1) throw new Error("Durability requires an individual physical Item");
+      if (current.type === "consumable") throw new Error("Consumable durability is not supported");
+      return durabilityOperation(state, { id, itemUuid: current.uuid, type, argument, expectedRevision });
+    });
+  }
+
+  return {
+    read: readDurability,
+    async initialize(item, max = 100, options) { return mutate(item, "initialize", max, options); },
+    async adjust(item, delta, options) { return mutate(item, "adjust", delta, options); },
+    async migrate(item) { return write(item, migrateDurability); }
+  };
+}

@@ -7,3 +7,9 @@ D001: módulo único, motores independientes. D002: flags sin modificar modelos 
 - D002 y D011. Mantener la API de flags experimental. T02 debe definir el tratamiento de datos heredados en actores sintéticos, de pilas y de transferencias, además de la autoridad y el control de escrituras concurrentes.
 - D005. Para un futuro cálculo de desgaste, T03 deberá elegir un punto de observación por operación. Los aliases de ataque y de daño se emiten juntos, y el uso de una actividad puede desencadenar acciones adicionales.
 - D009 y D010. Los requisitos oficiales y las condiciones del SRD 5.2.1 se documentan en la [referencia de D&D 2024](DND5E-RULES-REFERENCE.md). El modelo de durabilidad, los niveles de profesión y los valores de reparación y restauración son ampliaciones propias del módulo.
+
+## T02
+
+- D002. La versión 2 guarda el respaldo de la versión 1 en el flag y reemplaza la instantánea completa al escribir en un Actor sintético. Una pila histórica mantiene su valor al dividirse y cada unidad se ajusta por separado.
+- D011. Solo escribe el GM completo y conectado que Foundry designa. La cola por UUID y el registro de la última operación coordinan las escrituras de la API. Las revisiones permiten detectar que un reintento perdió vigencia.
+- D012. El sistema nativo se encarga de pilas e inventario. `dnd5e.getAsGear` conserva el flag al reconstruir botín de PNJ. Se admite copiar ese botín y se deja documentado el límite del movimiento de D&D5e 6.0.6. [Informe T02](T02-PERSISTENCE.md)
