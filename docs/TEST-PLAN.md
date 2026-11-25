@@ -40,6 +40,8 @@
 - Veintisiete pruebas de Node, con existencias, alternativas, calidad, progresión y límites de calendario.
 - Integración en Foundry 14.370 y D&D5e 6.0.6, con recolección, reservas, falta de existencias, devolución, aforo, entrega de PNJ, recarga y deduplicación de XP. [Evidencia](MATERIALS.md#validación-de-t08)
 
-## Pendientes por tarea
+## Ejecutadas en T09
 
-- T09. Matriz de integración completa y verificación del paquete de distribución.
+- Veintisiete pruebas de Node y comprobación de contenido y arranque del ZIP de QA. El paquete se instaló en un mundo nuevo de Foundry 14.370 y D&D5e 6.0.6, en modo 2024.
+- Se volvieron a probar el arranque con opciones desactivadas, los 23 ID de herramientas, desgaste por ataque y deduplicación, panel localizado, reparación, fabricación ordinaria y mágica, restauración y materiales. La matriz anterior recoge las comprobaciones específicas por tarea. [Resultados e instrucciones](RELEASE.md)
+- El ZIP definitivo incluye `LICENSE` y `NOTICE.md`. Se comprobó su contenido y su arranque al habilitarlo en un segundo mundo limpio con las mismas versiones.

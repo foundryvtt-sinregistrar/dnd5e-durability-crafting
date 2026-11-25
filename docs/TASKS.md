@@ -7,4 +7,4 @@
 - [x] T06: recetas normales, moneda y órdenes con tiempo laboral; sin duplicaciones. [Fabricación ordinaria y pruebas](CRAFTING.md)
 - [x] T07: encantamiento, restauración, excepciones y reglas oficiales 2024 separadas de ampliaciones caseras. [Fabricación y restauración verificadas](MAGIC-CRAFTING.md)
 - [x] T08: materiales, calidad, XP, talleres, PNJ y calendario. [Opciones y validación](MATERIALS.md)
-- [ ] T09: pruebas completas, revisión licencia y empaquetado release.
+- [x] T09: pruebas completas, revisión licencia y empaquetado release. MIT aprobada para el código original, atribución del SRD incluida y ZIP definitivo comprobado en un mundo limpio. [Verificación y cierre](RELEASE.md)
