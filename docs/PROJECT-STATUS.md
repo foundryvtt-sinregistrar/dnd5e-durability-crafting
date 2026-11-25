@@ -31,4 +31,6 @@ La reparación física y el mantenimiento registran órdenes, trabajo, cancelaci
 
 Fabricación ordinaria por UUID con reserva de monedas, registro de jornadas, cancelación y un solo resultado. Pasaron 20 pruebas de Node y la integración con dos trabajadores y un Actor sintético. [Resultados](CRAFTING.md#validación-de-t06)
 
-La siguiente tarea es T07, fabricación mágica y restauración.
+## T07 en curso · 25 de noviembre de 2026
+
+La rama `t07-fabricacion-magica` implementa fabricación mágica oficial, pociones de curación y pergaminos. Pasaron 22 pruebas de Node e integración de costes, preparación de conjuros, componentes, objeto base y cierre tras recarga. Pendiente la aprobación de las reglas caseras de integridad mágica y restauración. T07 continúa en su rama y T08 queda pendiente. [Resultados y propuesta](MAGIC-CRAFTING.md)

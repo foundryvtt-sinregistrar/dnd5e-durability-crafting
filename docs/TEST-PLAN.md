@@ -30,7 +30,12 @@
 - Veinte pruebas de Node, con orden de redondeo y registro de jornadas.
 - Foundry 14.370 y D&D5e 6.0.6. Reserva, cancelación, reloj, trabajo conjunto, solapamiento entre órdenes, cierre vetado, duplicación tras recarga y Actor sintético. [Evidencia](CRAFTING.md#validación-de-t06)
 
+## Avance de T07
+
+- Fabricación mágica oficial validada en Foundry 14.370 y D&D5e 6.0.6. Incluye poción, pergamino, conjuro preparado, componente consumible, reserva de objeto base, idempotencia y recarga. Pasaron 22 pruebas de Node. [Resultados](MAGIC-CRAFTING.md#validación-de-la-fabricación)
+
 ## Pendientes por tarea
 
-- T07–T08. Conjuros y consumibles, materiales, calidad, recogida, XP, talleres y calendario.
+- T07. Integridad mágica y restauración.
+- T08. Materiales, calidad, recogida, XP, talleres y calendario.
 - T09. Matriz de integración completa y verificación del paquete de distribución.

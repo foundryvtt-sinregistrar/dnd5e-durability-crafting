@@ -51,8 +51,8 @@ export function assertWorldAuthority(document) {
 export function createDurabilityPersistence() {
   const enqueue = createUuidQueue();
 
-  async function withItem(item, run) {
-    assertAuthority();
+  async function withItem(item, run, authorize = assertAuthority) {
+    authorize();
     if (item?.documentName !== "Item" || typeof item.uuid !== "string" || item.inCompendium) {
       throw new TypeError("Expected a persisted world Item");
     }
@@ -60,7 +60,7 @@ export function createDurabilityPersistence() {
     return enqueue(uuid, async () => {
       const current = await fromUuid(uuid);
       if (current?.documentName !== "Item" || current.inCompendium) throw new Error("Item no longer exists");
-      assertAuthority(current);
+      authorize(current);
       return run(current);
     });
   }
