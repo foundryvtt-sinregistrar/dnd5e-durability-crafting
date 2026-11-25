@@ -22,3 +22,7 @@ D001: módulo único, motores independientes. D002: flags sin modificar modelos 
 ## T04
 
 - D006. Se usan claves nativas y UUID de `dnd5e.equipment24`. Los IDs de profesión son propios del módulo. Tener competencia requiere al menos nivel nativo 1. Babele puede traducir el catálogo sin afectar la relación. [Mapeo y pruebas](PROFESSIONS.md)
+
+## T05
+
+- D014. Las órdenes de reparación y mantenimiento usan las reglas caseras aprobadas. Se registran por Actor, ID y UUID del equipo. Se envían el recibo, las monedas y el cambio del Item en la misma actualización nativa del Actor que posee el Item. [Flujo y validación](REPAIR.md)
