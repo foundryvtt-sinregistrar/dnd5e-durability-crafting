@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Versión 0.1.1 experimental. Incluye persistencia de durabilidad, interfaz localizada, desgaste básico optativo, competencias por ID, servicios físicos y dieciocho pruebas de Node. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
+Versión 0.1.1 experimental. Incluye durabilidad, competencias por ID, servicios físicos, fabricación ordinaria y veinte pruebas de Node. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
 
 ## T01 completada · 25 de noviembre de 2026
 
@@ -27,4 +27,8 @@ Se mapearon las 23 herramientas del catálogo de profesiones a sus claves y UUID
 
 La reparación física y el mantenimiento registran órdenes, trabajo, cancelaciones y resultados según las reglas caseras aprobadas. Pasaron 18 pruebas de Node y la integración en Foundry 14.370 y D&D5e 6.0.6, con cobro único, saldo insuficiente, cancelación, reintento tras recargar y aislamiento de tokens. [Validación de T05](REPAIR.md#validación)
 
-La siguiente tarea es T06, fabricación ordinaria, moneda y órdenes con tiempo laboral.
+## T06 completada · 25 de noviembre de 2026
+
+Fabricación ordinaria por UUID con reserva de monedas, registro de jornadas, cancelación y un solo resultado. Pasaron 20 pruebas de Node y la integración con dos trabajadores y un Actor sintético. [Resultados](CRAFTING.md#validación-de-t06)
+
+La siguiente tarea es T07, fabricación mágica y restauración.

@@ -26,3 +26,7 @@ D001: módulo único, motores independientes. D002: flags sin modificar modelos 
 ## T05
 
 - D014. Las órdenes de reparación y mantenimiento usan las reglas caseras aprobadas. Se registran por Actor, ID y UUID del equipo. Se envían el recibo, las monedas y el cambio del Item en la misma actualización nativa del Actor que posee el Item. [Flujo y validación](REPAIR.md)
+
+## T06
+
+- D007 y D015. La fabricación ordinaria registra intervalos acreditados por el GM. El reloj marca cuándo ha transcurrido un turno y facilita detectar solapamientos. El resultado y el recibo de cierre van en la misma actualización del Actor. Reparación y fabricación comparten una cola de órdenes por Actor. [Contrato y validación](CRAFTING.md)

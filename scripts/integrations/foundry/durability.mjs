@@ -33,12 +33,17 @@ export function assertAuthority(item) {
   if (game.user?.role !== CONST.USER_ROLES.GAMEMASTER || !game.settings.get(MODULE_ID, "enabled")) {
     throw new Error("GM and enabled module required");
   }
+  assertWorldAuthority(item);
+}
+
+export function assertWorldAuthority(document) {
+  if (game.user?.role !== CONST.USER_ROLES.GAMEMASTER) throw new Error("Gamemaster required");
   if (game.system.id !== "dnd5e" || game.settings.get("dnd5e", "rulesVersion") !== "modern") {
     throw new Error("D&D 2024 is required");
   }
   if (!game.socket?.connected) throw new Error("Active Foundry connection required");
   if (game.users.activeGM?.id !== game.user.id) throw new Error("Only the designated GM can write durability");
-  if (item && (!item.canUserModify(game.user, "update") || item.inCompendium)) {
+  if (document && (!document.canUserModify(game.user, "update") || document.inCompendium)) {
     throw new Error("World document update permission required");
   }
 }

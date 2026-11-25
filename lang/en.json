@@ -2,6 +2,7 @@
   "DCF": {
     "Settings": {
       "Enabled": "Enable durability",
+      "CraftingEnabled": "Enable D&D 2024 crafting",
       "AutomaticWear": "Automatic weapon wear (house rule)",
       "AutomaticWearHint": "Apply wear to tracked weapons after a critical attack roll or a fumble."
     },
