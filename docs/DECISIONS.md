@@ -7,6 +7,7 @@ D001: módulo único, motores independientes. D002: flags sin modificar modelos 
 - D002 y D011. Mantener la API de flags experimental. T02 debe definir el tratamiento de datos heredados en actores sintéticos, de pilas y de transferencias, además de la autoridad y el control de escrituras concurrentes.
 - D005. Para un futuro cálculo de desgaste, T03 deberá elegir un punto de observación por operación. Los aliases de ataque y de daño se emiten juntos, y el uso de una actividad puede desencadenar acciones adicionales.
 - D009 y D010. Los requisitos oficiales y las condiciones del SRD 5.2.1 se documentan en la [referencia de D&D 2024](DND5E-RULES-REFERENCE.md). El modelo de durabilidad, los niveles de profesión y los valores de reparación y restauración son ampliaciones propias del módulo.
+- D009 (T09). El paquete incluye la atribución de las tablas del SRD 5.2.1 adaptadas bajo CC BY 4.0. La propuesta MIT se aplica al código original del módulo y requiere confirmar licencia y titular antes del ZIP definitivo. [Atribución](../NOTICE.md) · [Empaquetado](RELEASE.md)
 
 ## T02
 

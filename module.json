@@ -4,7 +4,8 @@
   "description": "Foundation for durability, professions and crafting under D&D 2024 only.",
   "version": "0.1.1",
   "compatibility": {
-    "minimum": "14"
+    "minimum": "14",
+    "verified": "14.370"
   },
   "relationships": {
     "systems": [
@@ -12,7 +13,8 @@
         "id": "dnd5e",
         "type": "system",
         "compatibility": {
-          "minimum": "6.0.6"
+          "minimum": "6.0.6",
+          "verified": "6.0.6"
         }
       }
     ]

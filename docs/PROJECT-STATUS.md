@@ -39,4 +39,6 @@ Fabricación mágica oficial, pociones de curación y pergaminos, e integridad y
 
 Opciones caseras explícitas para materiales, recolección, calidad, XP, talleres, encargos a PNJ y calendario. Pasaron 27 pruebas de Node y la integración en Foundry 14.370 y D&D5e 6.0.6, incluida recarga de existencias, calidad y recibos. [Resultados](MATERIALS.md)
 
-La siguiente tarea es T09, validación de conjunto, licencia y empaquetado.
+## T09 en curso · 25 de noviembre de 2026
+
+Validada la instalación desde el ZIP de QA en el mundo aislado `dcf-package-qa`, con Foundry 14.370, D&D5e 6.0.6 en modo 2024 y 27 pruebas de Node. El manifiesto recoge el par de versiones comprobado y el ZIP incluye el aviso de atribución del SRD 5.2.1. Para cerrar T09 quedan la confirmación de la licencia y del titular del código original, y la generación y verificación del ZIP definitivo. [Verificación del paquete](RELEASE.md)
