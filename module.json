@@ -19,12 +19,8 @@
       }
     ]
   },
-  "esmodules": [
-    "scripts/main.mjs"
-  ],
-  "styles": [
-    "styles/durability.css"
-  ],
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/durability.css"],
   "languages": [
     {
       "lang": "en",
