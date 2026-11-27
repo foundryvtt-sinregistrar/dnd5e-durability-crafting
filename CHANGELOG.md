@@ -1,3 +1,6 @@
+# Unreleased
+- Verificada una orden de fabricación ordinaria en Foundry 14.370 y D&D5e 6.1.1: reserva única, jornada, cierre, inventario nativo y persistencia tras recargar. Pasan las 27 pruebas de Node. [Alcance y evidencia](docs/DND5E-6.1.1-VALIDATION.md)
+
 # 0.1.1
 - Reglamento exclusivo D&D 2024; eliminado selector y cálculo de edición antigua.
 - API experimental `mundane(price, workers = 1)` sustituye la firma anterior.

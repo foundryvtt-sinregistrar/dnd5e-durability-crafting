@@ -2,6 +2,10 @@
 
 Versión 0.1.1 experimental. Incluye durabilidad física y mágica, competencias por ID, servicios y fabricación ordinaria y mágica. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
 
+## Compatibilidad con D&D5e 6.1.1 · 27 de noviembre de 2026
+
+Completada la comprobación pendiente de una orden de fabricación ordinaria en Foundry 14.370 y D&D5e 6.1.1, en modo 2024. Reserva, trabajo, cierre, inventario y recargas correctos; pasan las 27 pruebas de Node. No fueron necesarios cambios de ejecución. El alcance no sustituye la matriz completa de integración de 6.0.6. [Evidencia y reproducción](DND5E-6.1.1-VALIDATION.md)
+
 ## T01 completada · 25 de noviembre de 2026
 
 - Inspección de los artefactos locales y prueba en el mundo desechable `dcf-t01` con Foundry VTT 14.370, D&D5e 6.0.6 en modo 2024 y el módulo 0.1.1. Pasaron las 6 pruebas de Node y la prueba de integración del alcance de T01.

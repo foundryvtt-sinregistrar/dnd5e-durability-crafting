@@ -1,5 +1,10 @@
 # Pruebas
 
+## Ejecutadas en D&D5e 6.1.1 · 27 de noviembre de 2026
+
+- Pasan las 27 pruebas de `node --test` con Node.js 24.17.0.
+- Una daga fabricada mediante la API pública en el navegador de Foundry 14.370: reserva única, rechazo de trabajo futuro y cierre prematuro, jornada completa, reintentos, inventario nativo y persistencia de la orden activa y completada tras recargas. Se restauraron el reloj y los ajustes y se retiró el Actor temporal. [Procedimiento y límites](DND5E-6.1.1-VALIDATION.md)
+
 ## Ejecutadas en T01
 
 - `npm test` en Node.js 24.17.0. Seis pruebas pasan para límites, umbrales, cambios, fabricación y reparación, y rechazo de argumentos obsoletos de edición.

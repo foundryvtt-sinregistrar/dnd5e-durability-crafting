@@ -23,6 +23,10 @@ El coste se reserva al iniciar desde el saldo nativo del Actor. `api.cancelCraft
 
 En Foundry 14.370 y D&D5e 6.0.6 se fabricó una ballesta pesada de 50 po con dos trabajadores y 144.000 segundos de esfuerzo, equivalentes a 20 horas de trabajo conjunto. Se reservaron 25 po una sola vez, se rechazaron horas futuras o repetidas en otra orden y se verificó que retroceder el reloj no acreditaba trabajo. Un veto al cierre dejó la orden activa. Dos cierres y un reintento tras recargar produjeron un solo Item. Cancelar dos veces devolvió los 700 pc de una espada larga una sola vez. Un Actor sintético fabricó desde una plantilla de 5 piezas de plata por 2 piezas de plata, con el Actor base intacto. Las 20 pruebas de Node pasaron.
 
+## Verificación en D&D5e 6.1.1
+
+El 27 de noviembre de 2026 se completó una daga con un trabajador en Foundry 14.370 y D&D5e 6.1.1. Se reservaron 100 pc una sola vez, se acreditó una jornada de 28.800 segundos y se creó un solo Item. La orden activa y la completada persistieron tras recargas independientes; repetir inicio, turno y cierre no duplicó cobros, trabajo ni objetos. El inventario nativo mostró la daga y las 9 po restantes. [Procedimiento, evidencia y límites](DND5E-6.1.1-VALIDATION.md)
+
 ## Ampliaciones propias previstas
 
 - Los modos de existencias y mixto son opciones caseras de T08. [Materiales, calidad y talleres](MATERIALS.md)

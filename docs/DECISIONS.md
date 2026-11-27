@@ -39,3 +39,7 @@ D001: módulo único, motores independientes. D002: flags sin modificar modelos 
 ## T08
 
 - D017. Las opciones avanzadas se eligen por orden. La disponibilidad, los precios y ubicaciones configurados los fija el GM. La calidad aplica los multiplicadores documentados, la progresión exige una adjudicación por trabajo y el calendario nativo delimita turnos. [Contrato y validación](MATERIALS.md)
+
+## Verificación de D&D5e 6.1.1
+
+Se mantienen D007 y D015: avanzar el reloj no acredita trabajo y el cierre guarda recibo e inventario mediante la actualización nativa del Actor. La comprobación del 27-11-2026 no requiere cambios de reglas, esquema ni ejecución. La verificación añadida cubre fabricación ordinaria; no amplía la garantía experimental de concurrencia de D011. [Evidencia](DND5E-6.1.1-VALIDATION.md)

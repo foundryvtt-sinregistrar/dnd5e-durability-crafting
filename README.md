@@ -1,6 +1,8 @@
 # D&D5e — Durability, Professions & Crafting
 Experimental module for equipment durability, artisan professions, crafting and repair. Version 0.1.1 was tested from its release ZIP in an isolated world on Foundry VTT 14.370 with D&D5e 6.0.6. The original module code is licensed under MIT. [License](LICENSE) · [SRD attribution](NOTICE.md) · [Package verification](docs/RELEASE.md)
 
+Ordinary crafting was also verified on Foundry VTT 14.370 with D&D5e 6.1.1, including currency reservation, work, completion and persistence across reloads. [Validation scope](docs/DND5E-6.1.1-VALIDATION.md)
+
 ## Español
 Base experimental de durabilidad, profesiones, fabricación y reparación. Instala la carpeta `dnd5e-durability-crafting` en `Data/modules/`, reinicia Foundry si es necesario y habilita el módulo en un mundo de prueba en modo D&D 2024. Activa el ajuste de la API experimental. Como GM designado, selecciona un token con un objeto individual y ejecuta el siguiente ejemplo en la consola.
 ```js
