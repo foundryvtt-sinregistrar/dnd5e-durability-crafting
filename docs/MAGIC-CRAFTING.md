@@ -16,6 +16,8 @@ Las tablas se tomaron del System Reference Document 5.2.1 de Wizards of the Coas
 
 ## Validación de la fabricación
 
+La [ampliación de compatibilidad](DND5E-6.1.1-EXTENDED-VALIDATION.md) repite en D&D5e 6.1.1 poción, pergamino, varita, base existente, comprobación de preparación, componentes, cancelaciones y restauración, incluidos reintentos, recarga y token sintético.
+
 Foundry 14.370 y D&D5e 6.0.6 en modo 2024. Se fabricaron una poción básica por 25 po y un pergamino de nivel 1 por 25 po. Quitar la preparación del conjuro impidió registrar el turno en una varita y en un pergamino. Encantar una espada base conservó su ID y su integridad física de 87. La opción de adquirir la base reservó 65 po, y usar la espada del inventario reservó 50 po. Los reintentos simultáneos y tras recarga conservaron un solo resultado. En un pergamino de nivel 3, indicar el valor del componente consumible permitió reservar 450 po y devolverlos al cancelar, conservando el turno. Pasaron las 22 pruebas de Node.
 
 ## Restauración casera aprobada

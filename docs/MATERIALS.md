@@ -39,4 +39,6 @@ Los turnos se validan con el calendario de Foundry. Se mantienen el límite de o
 
 ## Validación de T08
 
+La [ampliación en D&D5e 6.1.1](DND5E-6.1.1-EXTENDED-VALIDATION.md) verifica recolección, stock mixto y de inventario, cancelaciones, calidad, XP, descuento experto, talleres y servicio de PNJ, con persistencia tras recargar.
+
 Foundry 14.370 y D&D5e 6.0.6. La recolección repetida produjo seis unidades una sola vez. El modo mixto reservó dos unidades y 525 pc, incluido alquiler. Se rechazó el acceso de un Actor sin permiso y un segundo trabajo en un taller ocupado. Tras fabricar, la calidad buena dejó el precio en 18,75 po y el máximo en 115. La adjudicación simultánea de XP se aplicó una vez. El nivel experto redujo trabajo y materiales. Se verificaron devolución de existencias tras cancelar, material insuficiente y una receta pagada con existencias y alquiler. Un PNJ realizó una orden y la daga se entregó al cliente, con coste total de 175 pc. Los registros y el resultado sobrevivieron a la recarga. Pasaron 27 pruebas de Node.

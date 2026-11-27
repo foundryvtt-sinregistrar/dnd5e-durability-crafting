@@ -4,6 +4,8 @@ Versión 0.1.1 experimental. Incluye durabilidad física y mágica, competencias
 
 ## Compatibilidad con D&D5e 6.1.1 · 27 de noviembre de 2026
 
+La [validación ampliada](DND5E-6.1.1-EXTENDED-VALIDATION.md) añade fabricación mágica, restauración en actor base y sintético, materiales, calidad, XP, talleres y encargos a PNJ. Persistencia y reintentos correctos; no requiere cambios de ejecución.
+
 Completada la comprobación pendiente de una orden de fabricación ordinaria en Foundry 14.370 y D&D5e 6.1.1, en modo 2024. Reserva, trabajo, cierre, inventario y recargas correctos; pasan las 27 pruebas de Node. No fueron necesarios cambios de ejecución. El alcance no sustituye la matriz completa de integración de 6.0.6. [Evidencia y reproducción](DND5E-6.1.1-VALIDATION.md)
 
 ## T01 completada · 25 de noviembre de 2026
