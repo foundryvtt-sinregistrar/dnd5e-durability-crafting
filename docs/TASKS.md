@@ -1,4 +1,5 @@
 # Backlog
+- [x] Preparar 0.14.0 con el esquema MAYOR.FOUNDRY.REVISIÓN y conservar el carácter experimental.
 - [x] Ampliación D&D5e 6.1.1: fabricación mágica, componentes, restauración y token sintético, materiales, calidad, XP, talleres y PNJ; recarga y limpieza. [Resultados](DND5E-6.1.1-EXTENDED-VALIDATION.md)
 - [x] Compatibilidad D&D5e 6.1.1: completar una orden de fabricación ordinaria y comprobar reserva única, trabajo, resultado y persistencia. [Validación del 27-11-2026](DND5E-6.1.1-VALIDATION.md)
 - [x] T01: auditar versiones y APIs locales: documentar rutas, firmas y eventos reales de hojas, actividades, daño, tiempo, flags, permisos; confirmar reglas oficiales y licencias. Criterio: informe reproducible, sin hooks supuestos. [Informe y validación](T01-COMPATIBILITY.md) · [Referencia oficial](DND5E-RULES-REFERENCE.md)

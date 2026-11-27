@@ -2,7 +2,7 @@
   "id": "dnd5e-durability-crafting",
   "title": "D&D5e — Durability, Professions & Crafting",
   "description": "Foundation for durability, professions and crafting under D&D 2024 only.",
-  "version": "0.1.1",
+  "version": "0.14.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.370"

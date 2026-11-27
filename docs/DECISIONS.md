@@ -45,3 +45,7 @@ D001: módulo único, motores independientes. D002: flags sin modificar modelos 
 La [ampliación posterior](DND5E-6.1.1-EXTENDED-VALIDATION.md) confirma además D004, D006, D015, D016 y D017 en los casos registrados de fabricación mágica, restauración y opciones avanzadas. No requiere decisiones nuevas de diseño ni cambios de reglas; se mantiene el límite experimental de concurrencia.
 
 Se mantienen D007 y D015: avanzar el reloj no acredita trabajo y el cierre guarda recibo e inventario mediante la actualización nativa del Actor. La comprobación del 27-11-2026 no requiere cambios de reglas, esquema ni ejecución. La verificación añadida cubre fabricación ordinaria; no amplía la garantía experimental de concurrencia de D011. [Evidencia](DND5E-6.1.1-VALIDATION.md)
+
+## Versionado · 27 de noviembre de 2026
+
+Por decisión del responsable, 0.14.0 adopta el esquema MAYOR.FOUNDRY.REVISIÓN. El segundo componente corresponde a Foundry VTT 14 y el primero permanece en 0 mientras el módulo sea experimental.

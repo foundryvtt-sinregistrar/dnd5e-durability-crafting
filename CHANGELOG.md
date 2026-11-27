@@ -1,4 +1,9 @@
 # Unreleased
+
+# 0.14.0 - 2026-11-27
+- Adoptado el esquema MAYOR.FOUNDRY.REVISIÓN; se conserva el estado experimental.
+- Completadas las pruebas ampliadas de fabricación mágica, restauración, materiales, talleres y encargos a PNJ con D&D5e 6.1.1.
+- Validado el empaquetador PowerShell original en modos QA y Release, con licencia y atribución incluidas.
 - Verificada una orden de fabricación ordinaria en Foundry 14.370 y D&D5e 6.1.1: reserva única, jornada, cierre, inventario nativo y persistencia tras recargar. Pasan las 27 pruebas de Node. [Alcance y evidencia](docs/DND5E-6.1.1-VALIDATION.md)
 
 # 0.1.1

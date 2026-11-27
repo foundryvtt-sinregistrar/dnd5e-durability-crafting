@@ -1,6 +1,8 @@
 # D&D5e — Durability, Professions & Crafting
 Experimental module for equipment durability, artisan professions, crafting and repair. Version 0.1.1 was tested from its release ZIP in an isolated world on Foundry VTT 14.370 with D&D5e 6.0.6. The original module code is licensed under MIT. [License](LICENSE) · [SRD attribution](NOTICE.md) · [Package verification](docs/RELEASE.md)
 
+Current version: **0.14.0**. Version scheme: `MAJOR.FOUNDRY.PATCH`; the module remains experimental.
+
 Ordinary crafting was also verified on Foundry VTT 14.370 with D&D5e 6.1.1, including currency reservation, work, completion and persistence across reloads. [Validation scope](docs/DND5E-6.1.1-VALIDATION.md)
 
 ## Español

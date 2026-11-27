@@ -1,4 +1,6 @@
-# Validación y empaquetado de 0.1.1
+# Validación y empaquetado
+
+Versión preparada: **0.14.0**, con el esquema `MAYOR.FOUNDRY.REVISIÓN`. Los resultados históricos siguientes corresponden a 0.1.1. El empaquetador original pasó los modos QA y Release el 27 de noviembre de 2026; no fue necesario modificarlo.
 
 ## Paquete local de QA
 
@@ -9,7 +11,7 @@ npm.cmd test
 .\dev-tools\pack-module.ps1
 ```
 
-El script lee los archivos registrados en Git y muestra el SHA-256 de `dist/dnd5e-durability-crafting-v0.1.1-qa.zip`. El ZIP contiene la carpeta del módulo con `module.json`, código de ejecución, datos, plantillas, estilos, idiomas, documentación y atribución. El sistema D&D5e y Foundry se instalan por separado.
+El script lee los archivos registrados en Git y muestra el SHA-256 de `dist/dnd5e-durability-crafting-v0.14.0-qa.zip`. El ZIP contiene la carpeta del módulo con `module.json`, código de ejecución, datos, plantillas, estilos, idiomas, documentación y atribución. El sistema D&D5e y Foundry se instalan por separado.
 
 Extrae el ZIP en `Data/modules` de una instalación de prueba. Inicia Foundry VTT 14.370, crea un mundo con D&D5e 6.0.6, selecciona D&D 2024 y habilita el módulo. En la consola del GM, comprueba `game.ready`, `game.version`, `game.system.version` y la API de `game.modules.get("dnd5e-durability-crafting")`. Los cuatro ajustes `enabled`, `automaticWear`, `craftingEnabled` y `advancedEnabled` parten desactivados.
 
@@ -25,6 +27,6 @@ Extrae el ZIP en `Data/modules` de una instalación de prueba. Inicia Foundry VT
 
 El código original se distribuye bajo MIT a nombre de `foundryvtt-sinregistrar`. Las tablas adaptadas del System Reference Document 5.2.1 incorporan su propio aviso de atribución. [Licencia del módulo](../LICENSE) · [Atribución del SRD](../NOTICE.md)
 
-Ejecuta `.\dev-tools\pack-module.ps1 -Release` para generar `dist/dnd5e-durability-crafting-v0.1.1.zip` y su suma SHA-256. Comprueba que el ZIP contiene `LICENSE` y `NOTICE.md`. Para verificar la instalación, sigue los mismos pasos indicados para QA.
+Ejecuta `.\dev-tools\pack-module.ps1 -Release` para generar `dist/dnd5e-durability-crafting-v0.14.0.zip` y su suma SHA-256. Comprueba que el ZIP contiene `LICENSE` y `NOTICE.md`. Para verificar la instalación, sigue los mismos pasos indicados para QA.
 
 El ZIP definitivo se instaló en el mundo limpio `dcf-package-qa` de una instancia aislada. Foundry 14.370 y D&D5e 6.0.6 en modo 2024 cargaron el módulo 0.1.1 y su API con las cuatro opciones desactivadas inicialmente.

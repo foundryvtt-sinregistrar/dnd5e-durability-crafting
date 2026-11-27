@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Versión 0.1.1 experimental. Incluye durabilidad física y mágica, competencias por ID, servicios y fabricación ordinaria y mágica. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
+Versión 0.14.0 experimental. Incluye durabilidad física y mágica, competencias por ID, servicios y fabricación ordinaria y mágica. Los perfiles Oficial 2024, Básico, Avanzado y Supervivencia siguen pendientes de implementación. Tras retirar el selector de edición en 0.1.1, un ajuste antiguo `ruleset` de un mundo queda ignorado.
 
 ## Compatibilidad con D&D5e 6.1.1 · 27 de noviembre de 2026
 
